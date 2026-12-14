@@ -35,6 +35,7 @@ ORIGINS = {o.strip() for o in os.environ.get(
 MAX_RUNS_PER_DAY = int(os.environ.get("MAX_RUNS_PER_DAY", "10"))
 MAX_MODEL_CALLS_PER_DAY = int(os.environ.get("MAX_MODEL_CALLS_PER_DAY", "200"))
 MAX_BODY = 2 * 1024 * 1024
+MODEL_TIMEOUT = 300  # 초. 원고처럼 긴 응답은 3분을 넘기기도 함
 RUN_ID_RE = re.compile(r"^\d+\.\d+-[0-9a-f]{8}$")
 SERVED = re.compile(r"^(07_build/card_\d\d\.(html|png)|07_build/index\.html|approval_sheet\.md|run_log\.md|"
                     r"05_draft\.json|04_judge\.json|01_official\.json|01_summary\.png)$")
@@ -115,7 +116,7 @@ def gemini(body):
                                               "Content-Type": "application/json"})
         for attempt in (1, 2):
             try:
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=MODEL_TIMEOUT) as r:
                     resp = json.load(r)
                     resp["_model"] = model
                     return resp
@@ -128,6 +129,9 @@ def gemini(body):
                 if e.code not in (429, 503) or attempt == 2:
                     raise ValueError(f"모델 호출 실패 HTTP {e.code}: {detail[:200]}") from e
                 time.sleep(20 if e.code == 429 else 5)
+            except (TimeoutError, urllib.error.URLError) as e:
+                # 긴 원고에서 응답이 180초를 넘긴 적 있음(2026-12-14 배포 26.22) → 1회 다시, 또 실패면 다음 모델
+                print(f"{model}: 시간 초과·연결 오류({attempt}회) {e!r}", flush=True)
     raise ValueError("오늘 모든 무료 모델 한도를 다 썼습니다. 내일 다시 시도해 주세요.")
 
 

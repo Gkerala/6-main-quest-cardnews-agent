@@ -81,7 +81,12 @@ async function loop() {
     if (S.calls >= MAX_TURNS) return stop(`모델 호출 상한(${MAX_TURNS}회)에 닿아 멈췄습니다.`);
     if (Date.now() - S.started > MAX_MS) return stop("시간 상한(15분)에 닿아 멈췄습니다.");
     step(S.calls === 0 ? "A" : "D", "doing");
-    const r = await post("/api/model", {contents: S.contents});
+    let r;
+    try { r = await post("/api/model", {contents: S.contents}); }
+    catch (e) {  // 모델 호출 한 번 실패는 1회 다시 시도(배포 26.22에서 시간 초과로 멈춘 뒤 추가)
+      log("bad", `모델 호출 실패, 1회 다시 시도: ${e.message}`);
+      r = await post("/api/model", {contents: S.contents});
+    }
     S.calls += 1; S.tokens += r.tokens || 0; meters();
     S.contents.push(r.content);  // 모델 응답은 손대지 않고 그대로 이어 붙인다(사고 서명 유지)
     const parts = r.content.parts || [];
