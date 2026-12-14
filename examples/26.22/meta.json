@@ -3,8 +3,8 @@
   "url": "https://www.leagueoflegends.com/ko-kr/news/game-updates/league-of-legends-patch-26-22-notes/",
   "title": "리그 오브 레전드 26.22 패치 노트",
   "source_sha256": "d17457969683d81197818cf20ea8c976d808395f7c214545a6ba879e0fd2e70b",
-  "approved_at": "2026-12-14T14:33:57",
-  "source": "harness",
+  "approved_at": "2026-12-14T16:08:33",
+  "source": "web",
   "cards": [
     "card_01.png",
     "card_02.png",
@@ -17,6 +17,8 @@
     "card_09.png",
     "card_10.png",
     "card_11.png",
-    "card_12.png"
-  ]
+    "card_12.png",
+    "card_13.png"
+  ],
+  "note": "배포 웹 앱(gemini 원고, 사람 승인). 서버 빌드가 600초 제한에 걸려 같은 승인 원고를 로컬 Chrome으로 빌드"
 }

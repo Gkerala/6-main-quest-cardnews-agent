@@ -37,6 +37,7 @@ MAX_RUNS_PER_DAY = int(os.environ.get("MAX_RUNS_PER_DAY", "10"))
 MAX_MODEL_CALLS_PER_DAY = int(os.environ.get("MAX_MODEL_CALLS_PER_DAY", "200"))
 MAX_BODY = 2 * 1024 * 1024
 MODEL_TIMEOUT = 300  # 초. 원고처럼 긴 응답은 3분을 넘기기도 함
+BUILD_TIMEOUT = 1500  # 초. 무료 인스턴스에서 13장 PNG에 7~10분
 RUN_ID_RE = re.compile(r"^\d+\.\d+-[0-9a-f]{8}$")
 SERVED = re.compile(r"^(07_build/card_\d\d\.(html|png)|07_build/index\.html|07_build/meta\.json|approval_sheet\.md|run_log\.md|"
                     r"05_draft\.json|04_judge\.json|01_official\.json|01_summary\.png)$")
@@ -269,7 +270,10 @@ def h_approve(body):
     if code != 0:
         return {"ok": False, "error": out}
     log(run, "승인", "human")
-    code, out, ms = run_script("build_cards.py", run, timeout=600)
+    try:  # 무료 인스턴스에서 Chromium으로 13장을 찍는 데 10분 가까이 걸림(2026-12-14 배포 26.22)
+        code, out, ms = run_script("build_cards.py", run, timeout=BUILD_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        code, out, ms = 1, f"빌드가 {BUILD_TIMEOUT}초를 넘겨 멈췄습니다. 만들어진 카드만 보여 줍니다.", BUILD_TIMEOUT * 1000
     log(run, "G 빌드", "code", ms=ms, note="통과" if code == 0 else "실패")
     run_script("state.py", run, "done", "07_build")
     run_script("state.py", run, "report")
