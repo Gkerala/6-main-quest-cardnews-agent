@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#0a1428;color:#f0e6d2;
+ font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.card{position:relative;overflow:hidden;width:1080px;height:1350px;padding:72px 64px;display:flex;flex-direction:column;gap:28px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.3),#0a1428 70%)}
+.card>*:not(.bg){position:relative}
+.kicker{font-size:calc(26px*var(--k,1));letter-spacing:4px;color:#c89b3c}
+h1{font-size:calc(76px*var(--k,1));line-height:1.2;color:#f0e6d2}
+h2{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c89b3c;padding-bottom:18px}
+.lead{font-size:calc(32px*var(--k,1));line-height:1.6;color:#cdd6e0}
+.item{display:flex;flex-direction:column;gap:10px}
+.name{display:flex;align-items:center;gap:16px;font-size:calc(36px*var(--k,1));font-weight:700}
+.name img{width:64px;height:64px;border:2px solid #c89b3c}
+.badge{font-size:calc(24px*var(--k,1));padding:4px 14px;white-space:nowrap;border-radius:6px;color:#fff;font-weight:700}
+.desc{font-size:calc(24px*var(--k,1));line-height:1.5;color:#cdd6e0}
+.quote{font-size:calc(22px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:3px solid #785a28;padding-left:14px}
+.num{font-size:calc(23px*var(--k,1));line-height:1.45;font-variant-numeric:tabular-nums;background:rgba(1,10,19,.7);
+ border:1px solid #1e2d3d;padding:10px 14px;border-radius:6px}
+.num b{color:#c89b3c}
+.sgroup{border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;background:rgba(1,10,19,.55)}
+.sgroup h3{font-size:calc(30px*var(--k,1));color:#c89b3c;margin-bottom:4px}
+.vrow{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid #1e2d3d}
+.vrow:first-of-type{border-top:0}
+.shead{flex:0 0 calc(118px*var(--k,1));display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ border-left:4px solid;padding-left:10px}
+.scount{font-size:calc(22px*var(--k,1));color:#a09b8c}
+.tiles{flex:1;display:flex;flex-wrap:wrap;gap:12px 8px}
+.tile{width:calc(100px*var(--k,1));display:flex;flex-direction:column;align-items:center;gap:6px;
+ font-size:calc(17px*var(--k,1));line-height:1.25;text-align:center;color:#cdd6e0;word-break:keep-all}
+.tile img,.noicon{width:calc(76px*var(--k,1));height:calc(76px*var(--k,1));border:3px solid;border-radius:4px}
+.badge.partial{background:transparent;color:#d9a326;border:2px solid #d9a326;margin-left:8px}
+.tile em{font-style:normal;font-size:calc(14px*var(--k,1));color:#d9a326;border:1px solid #d9a326;border-radius:3px;
+ padding:0 4px;white-space:nowrap}
+.noicon{display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k,1));background:#1e2d3d}
+.foot{margin-top:auto;font-size:calc(20px*var(--k,1));color:#5b6b7d}
+</style></head><body><div class="card"><h2>시스템: 음성 스킨·음성 채팅 설정·신고</h2><div class="item"><div class="name">팀 음성 채팅 </div><p class="desc">목소리를 바꾸는 음성 스킨, 잡음 제거, 입력 장치 감도 조정, 음성 채팅 신고 항목이 추가됐고, 명예 레벨이 낮거나 제재 중이면 듣기만 할 수 있다</p><div class="num">Voicemod가 제공하는 5개의 음성 스킨인 마커스, 벡스터, 타리스, 라훌, 제이라가 포함됩니다. 음성 스킨은 다른 플레이어에게 들리는 자신의 목소리를 바꿔주는 선택적 변조 기능입니다. 활성화할 때 팀 음성 채팅에만 적용하거나 파티 및 팀 음성 채팅에 모두 적용할 수 있습니다.</div><div class="num">리그 오브 레전드 음성 채팅 기능에 잡음 제거 기능이 추가되었으며, 기본적으로 활성화되어 있습니다.</div><div class="num">클라이언트의 음성 채팅 설정 메뉴에 입력 장치 감도 조정 기능이 추가되었습니다. 마이크 입력을 테스트하면서 조정 링이 음영 영역 안에 들어가 금색으로 빛날 때까지 마이크의 실제 위치 및 감도를 조절해 주세요. 음성 스킨으로 자신의 목소리가 어떻게 들릴지 미리 들어볼 수도 있습니다!</div><div class="num">모든 신고 메뉴에 부적절한 음성 채팅 신고 항목이 추가되었습니다.</div><div class="num">명예 레벨이 3보다 낮거나 제재로 인해 음성 채팅이 제한된 플레이어는 팀 음성 채널에 참여하여 들을 수는 있지만 말은 할 수 없습니다.</div></div><div class="foot">LoL 26.23 패치 · 9</div></div><script>(()=>{const c=document.querySelector('.card'),r=document.documentElement;let k=0.82;r.style.setProperty('--k',k);const over=()=>c.scrollHeight>c.clientHeight+1;while(over()&&k>0.7){k=Math.round((k-0.02)*100)/100;r.style.setProperty('--k',k)}document.body.dataset.fit=over()?'overflow':'ok';document.body.dataset.k=k})()</script></body></html>

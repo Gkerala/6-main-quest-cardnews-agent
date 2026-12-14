@@ -7,6 +7,7 @@
 
 실행: GEMINI_API_KEY=... python -I server/app.py   (PORT 기본 8000)
 """
+import hashlib
 import json
 import os
 import re
@@ -37,7 +38,7 @@ MAX_MODEL_CALLS_PER_DAY = int(os.environ.get("MAX_MODEL_CALLS_PER_DAY", "200"))
 MAX_BODY = 2 * 1024 * 1024
 MODEL_TIMEOUT = 300  # 초. 원고처럼 긴 응답은 3분을 넘기기도 함
 RUN_ID_RE = re.compile(r"^\d+\.\d+-[0-9a-f]{8}$")
-SERVED = re.compile(r"^(07_build/card_\d\d\.(html|png)|07_build/index\.html|approval_sheet\.md|run_log\.md|"
+SERVED = re.compile(r"^(07_build/card_\d\d\.(html|png)|07_build/index\.html|07_build/meta\.json|approval_sheet\.md|run_log\.md|"
                     r"05_draft\.json|04_judge\.json|01_official\.json|01_summary\.png)$")
 TYPES = {".html": "text/html; charset=utf-8", ".png": "image/png", ".md": "text/markdown; charset=utf-8",
          ".json": "application/json; charset=utf-8"}
@@ -273,7 +274,27 @@ def h_approve(body):
     run_script("state.py", run, "done", "07_build")
     run_script("state.py", run, "report")
     files = sorted(p.name for p in (run / "07_build").glob("card_*")) if (run / "07_build").exists() else []
-    return {"ok": code == 0, "output": out, "files": files}
+    if files:  # 저장본(examples/)으로 옮길 때 쓰는 정보. 열쇠는 패치 버전 + 원문 지문
+        meta = read_json(run / "01_collect.json", {})
+        st = read_json(run / "state.json", {})
+        (run / "07_build" / "meta.json").write_text(json.dumps({
+            "version": meta.get("version"), "url": meta.get("url"), "title": meta.get("title"),
+            "source_sha256": source_sha(run), "approved_at": (st.get("approved") or {}).get("at"),
+            "files": files}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"ok": code == 0, "output": out, "files": files, "run_id": run.name}
+
+
+def source_sha(run):
+    return hashlib.sha256((run / "01_source.txt").read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+
+
+def h_source(body):
+    """저장본 확인용: 원문만 받아 버전과 지문을 돌려준다. 모델·실행 횟수를 쓰지 않는다."""
+    try:
+        data = fetch_patch(body.get("url", ""))
+    except PatchFetchError as e:
+        return {"ok": False, "error": str(e)}
+    return {"ok": True, "version": data["version"], "source_sha256": hashlib.sha256(data["text"].encode("utf-8")).hexdigest()}
 
 
 def h_edit(body):
@@ -318,7 +339,7 @@ def h_tool(body):
         return {"result": {"ok": False, "error": f"JSON 문자열을 읽지 못함: {e}"}}
 
 
-POSTS = {"/api/model": h_model, "/api/tool": h_tool, "/api/approve": h_approve, "/api/edit": h_edit,
+POSTS = {"/api/source": h_source, "/api/model": h_model, "/api/tool": h_tool, "/api/approve": h_approve, "/api/edit": h_edit,
          "/api/rewrite": h_rewrite}
 
 

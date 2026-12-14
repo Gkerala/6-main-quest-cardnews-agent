@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#0a1428;color:#f0e6d2;
+ font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.card{position:relative;overflow:hidden;width:1080px;height:1350px;padding:72px 64px;display:flex;flex-direction:column;gap:28px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.3),#0a1428 70%)}
+.card>*:not(.bg){position:relative}
+.kicker{font-size:calc(26px*var(--k,1));letter-spacing:4px;color:#c89b3c}
+h1{font-size:calc(76px*var(--k,1));line-height:1.2;color:#f0e6d2}
+h2{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c89b3c;padding-bottom:18px}
+.lead{font-size:calc(32px*var(--k,1));line-height:1.6;color:#cdd6e0}
+.item{display:flex;flex-direction:column;gap:10px}
+.name{display:flex;align-items:center;gap:16px;font-size:calc(36px*var(--k,1));font-weight:700}
+.name img{width:64px;height:64px;border:2px solid #c89b3c}
+.badge{font-size:calc(24px*var(--k,1));padding:4px 14px;white-space:nowrap;border-radius:6px;color:#fff;font-weight:700}
+.desc{font-size:calc(24px*var(--k,1));line-height:1.5;color:#cdd6e0}
+.quote{font-size:calc(22px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:3px solid #785a28;padding-left:14px}
+.num{font-size:calc(23px*var(--k,1));line-height:1.45;font-variant-numeric:tabular-nums;background:rgba(1,10,19,.7);
+ border:1px solid #1e2d3d;padding:10px 14px;border-radius:6px}
+.num b{color:#c89b3c}
+.sgroup{border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;background:rgba(1,10,19,.55)}
+.sgroup h3{font-size:calc(30px*var(--k,1));color:#c89b3c;margin-bottom:4px}
+.vrow{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid #1e2d3d}
+.vrow:first-of-type{border-top:0}
+.shead{flex:0 0 calc(118px*var(--k,1));display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ border-left:4px solid;padding-left:10px}
+.scount{font-size:calc(22px*var(--k,1));color:#a09b8c}
+.tiles{flex:1;display:flex;flex-wrap:wrap;gap:12px 8px}
+.tile{width:calc(100px*var(--k,1));display:flex;flex-direction:column;align-items:center;gap:6px;
+ font-size:calc(17px*var(--k,1));line-height:1.25;text-align:center;color:#cdd6e0;word-break:keep-all}
+.tile img,.noicon{width:calc(76px*var(--k,1));height:calc(76px*var(--k,1));border:3px solid;border-radius:4px}
+.badge.partial{background:transparent;color:#d9a326;border:2px solid #d9a326;margin-left:8px}
+.tile em{font-style:normal;font-size:calc(14px*var(--k,1));color:#d9a326;border:1px solid #d9a326;border-radius:3px;
+ padding:0 4px;white-space:nowrap}
+.noicon{display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k,1));background:#1e2d3d}
+.foot{margin-top:auto;font-size:calc(20px*var(--k,1));color:#5b6b7d}
+</style></head><body><div class="card"><div class="bg" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ambessa_0.jpg')"></div><h2>하향된 챔피언</h2><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.20.1/img/champion/Ambessa.png">암베사 <span class="badge" style="background:#e0464e">하향</span></div><p class="desc">기본 지속 효과의 최대 피해량과 추가 공격력 계수가 줄었다</p><div class="num"><b>기본 지속 효과 - 용사냥개의 발걸음</b> 피해량: 5~30 (+추가 공격력의 25%) ⇒ 5~25 (+추가 공격력의 20%)</div></div><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.20.1/img/champion/Cassiopeia.png">카시오페아 <span class="badge" style="background:#e0464e">하향</span></div><p class="desc">기본 체력과 기본 마나가 줄었다</p><div class="num"><b>기본 능력치</b> 기본 체력: 630 ⇒ 610</div><div class="num"><b>기본 능력치</b> 기본 마나: 480 ⇒ 450</div></div><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.20.1/img/champion/KSante.png">크산테 <span class="badge" style="background:#e0464e">하향</span></div><p class="desc">W 마나 소모량이 늘고 W 피해 감소 수치가 줄었다</p><p class="quote">“최상위 구간을 겨냥해 게임 초반 마나와 지속적인 W - 길을 여는 자의 피해 감소 수치를 하향했습니다.”</p><div class="num"><b>W - 길을 여는 자</b> 마나 소모량: 40/45/50/55/60 ⇒ 45/50/55/60/65</div><div class="num"><b>W - 길을 여는 자</b> W - 길을 여는 자 기본/총공세 피해량 감소: 30/75% ⇒ 25/70%</div></div><div class="foot">LoL 26.20 패치 · 7</div></div><script>(()=>{const c=document.querySelector('.card'),r=document.documentElement;let k=0.88;r.style.setProperty('--k',k);const over=()=>c.scrollHeight>c.clientHeight+1;while(over()&&k>0.7){k=Math.round((k-0.02)*100)/100;r.style.setProperty('--k',k)}document.body.dataset.fit=over()?'overflow':'ok';document.body.dataset.k=k})()</script></body></html>

@@ -29,3 +29,4 @@
 | 2026-12-14 | 공식 '조정' 구역 지원, 규칙표 'N당' 역수 비교 | official.py, judge.py | 26.21·26.22 반복 실패(하네스 세션은 쓰기 훅이 막아 밖에서 수정) |
 | 2026-12-14 | 웹 앱(Pages) + Render 중계 서버(server/app.py)가 같은 scripts/를 도구로 사용 | server/, web/ | PRD D03·D08 |
 | 2026-12-14 | 규칙표를 롤의 모든 능력치 옵션으로 확장(+충전 시간, 소모가 있으면 소모 쪽), 공식 '조정' 판정 테스트 | judge.py, PRD.md, test_tools.py | 사용자 결정(모든 능력치 옵션) |
+| 2026-12-14 | 저장본: 승인·빌드 결과를 examples/<버전>/ 에 원문 SHA-256과 저장, 웹 앱은 지문이 같으면 모델 없이 표시 | save_example.py, server/app.py(/api/source, meta.json), web/app.js, pages.yml | 사용자: 수정이 아니면 다시 호출할 필요 없음(무료 한도 절약) |

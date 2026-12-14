@@ -10,3 +10,4 @@ runs/
 
 # Actions가 docs/를 복사해 넣음(로컬 시험용 복사본)
 web/docs/
+web/examples/

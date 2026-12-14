@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["web/**", "docs/**", ".github/workflows/pages.yml"]
+    paths: ["web/**", "docs/**", "examples/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,8 +19,10 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: 화면 + 실험·실패 기록 모으기
-        run: mkdir -p web/docs && cp docs/*.md web/docs/
+      - name: 화면 + 실험·실패 기록 + 저장본(examples) 모으기
+        run: |
+          mkdir -p web/docs && cp -r docs/* web/docs/
+          cp -r examples web/examples
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

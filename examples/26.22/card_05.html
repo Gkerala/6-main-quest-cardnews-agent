@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#0a1428;color:#f0e6d2;
+ font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.card{position:relative;overflow:hidden;width:1080px;height:1350px;padding:72px 64px;display:flex;flex-direction:column;gap:28px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.3),#0a1428 70%)}
+.card>*:not(.bg){position:relative}
+.kicker{font-size:calc(26px*var(--k,1));letter-spacing:4px;color:#c89b3c}
+h1{font-size:calc(76px*var(--k,1));line-height:1.2;color:#f0e6d2}
+h2{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c89b3c;padding-bottom:18px}
+.lead{font-size:calc(32px*var(--k,1));line-height:1.6;color:#cdd6e0}
+.item{display:flex;flex-direction:column;gap:10px}
+.name{display:flex;align-items:center;gap:16px;font-size:calc(36px*var(--k,1));font-weight:700}
+.name img{width:64px;height:64px;border:2px solid #c89b3c}
+.badge{font-size:calc(24px*var(--k,1));padding:4px 14px;white-space:nowrap;border-radius:6px;color:#fff;font-weight:700}
+.desc{font-size:calc(24px*var(--k,1));line-height:1.5;color:#cdd6e0}
+.quote{font-size:calc(22px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:3px solid #785a28;padding-left:14px}
+.num{font-size:calc(23px*var(--k,1));line-height:1.45;font-variant-numeric:tabular-nums;background:rgba(1,10,19,.7);
+ border:1px solid #1e2d3d;padding:10px 14px;border-radius:6px}
+.num b{color:#c89b3c}
+.sgroup{border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;background:rgba(1,10,19,.55)}
+.sgroup h3{font-size:calc(30px*var(--k,1));color:#c89b3c;margin-bottom:4px}
+.vrow{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid #1e2d3d}
+.vrow:first-of-type{border-top:0}
+.shead{flex:0 0 calc(118px*var(--k,1));display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ border-left:4px solid;padding-left:10px}
+.scount{font-size:calc(22px*var(--k,1));color:#a09b8c}
+.tiles{flex:1;display:flex;flex-wrap:wrap;gap:12px 8px}
+.tile{width:calc(100px*var(--k,1));display:flex;flex-direction:column;align-items:center;gap:6px;
+ font-size:calc(17px*var(--k,1));line-height:1.25;text-align:center;color:#cdd6e0;word-break:keep-all}
+.tile img,.noicon{width:calc(76px*var(--k,1));height:calc(76px*var(--k,1));border:3px solid;border-radius:4px}
+.badge.partial{background:transparent;color:#d9a326;border:2px solid #d9a326;margin-left:8px}
+.tile em{font-style:normal;font-size:calc(14px*var(--k,1));color:#d9a326;border:1px solid #d9a326;border-radius:3px;
+ padding:0 4px;white-space:nowrap}
+.noicon{display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k,1));background:#1e2d3d}
+.foot{margin-top:auto;font-size:calc(20px*var(--k,1));color:#5b6b7d}
+</style></head><body><div class="card"><div class="bg" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Rumble_0.jpg')"></div><h2>상향된 챔피언 · 계속</h2><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.22.1/img/champion/Rumble.png">럼블 <span class="badge" style="background:#2fb36d">상향</span><span class="badge partial">일부 조정</span></div><p class="desc">R 주문력 계수가 올랐다. 다만 초당 피해량 항목에는 바뀐 뒤의 기본 피해량이 원문에 적혀 있지 않다</p><div class="num"><b>R - 이퀄라이저 미사일</b> 초당 피해량: 120/200/280 (+주문력의 35%) ⇒ (+주문력의 40%)</div><div class="num"><b>R - 이퀄라이저 미사일</b> 최대 피해량 주문력 계수: 주문력의 175% ⇒ 주문력의 200%</div></div><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.22.1/img/champion/Shen.png">쉔 <span class="badge" style="background:#2fb36d">상향</span></div><p class="desc">Q의 몬스터 대상 피해량 계수가 낮은 레벨에서 올랐다</p><p class="quote">“탱커 정글러를 돕는 지난 패치 변경 사항이 쉔을 끌어올릴 수 있을지 지켜보았으나, 이제는 직접 상향해도 무방하다는 확신이 생겼습니다.”</p><div class="num"><b>Q - 황혼 강습</b> 몬스터 대상 피해량 계수: 100/125/150/175/200 ⇒ 120/140/160/180/200</div></div><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.22.1/img/champion/Smolder.png">스몰더 <span class="badge" style="background:#2fb36d">상향</span></div><p class="desc">W 폭발 기본 피해량이 올랐다</p><p class="quote">“이에 따라 이번에는 더 범용적으로 상향하고자 합니다.”</p><div class="num"><b>W - 에취!</b> 폭발 피해량: 10/35/60/85/110 (+추가 공격력의 50%) (+주문력의 80%) ⇒ 25/50/75/100/125 (+추가 공격력의 50%) (+주문력의 80%)</div></div><div class="foot">LoL 26.22 패치 · 5</div></div><script>(()=>{const c=document.querySelector('.card'),r=document.documentElement;let k=0.92;r.style.setProperty('--k',k);const over=()=>c.scrollHeight>c.clientHeight+1;while(over()&&k>0.7){k=Math.round((k-0.02)*100)/100;r.style.setProperty('--k',k)}document.body.dataset.fit=over()?'overflow':'ok';document.body.dataset.k=k})()</script></body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#0a1428;color:#f0e6d2;
+ font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.card{position:relative;overflow:hidden;width:1080px;height:1350px;padding:72px 64px;display:flex;flex-direction:column;gap:28px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.3),#0a1428 70%)}
+.card>*:not(.bg){position:relative}
+.kicker{font-size:calc(26px*var(--k,1));letter-spacing:4px;color:#c89b3c}
+h1{font-size:calc(76px*var(--k,1));line-height:1.2;color:#f0e6d2}
+h2{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c89b3c;padding-bottom:18px}
+.lead{font-size:calc(32px*var(--k,1));line-height:1.6;color:#cdd6e0}
+.item{display:flex;flex-direction:column;gap:10px}
+.name{display:flex;align-items:center;gap:16px;font-size:calc(36px*var(--k,1));font-weight:700}
+.name img{width:64px;height:64px;border:2px solid #c89b3c}
+.badge{font-size:calc(24px*var(--k,1));padding:4px 14px;white-space:nowrap;border-radius:6px;color:#fff;font-weight:700}
+.desc{font-size:calc(24px*var(--k,1));line-height:1.5;color:#cdd6e0}
+.quote{font-size:calc(22px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:3px solid #785a28;padding-left:14px}
+.num{font-size:calc(23px*var(--k,1));line-height:1.45;font-variant-numeric:tabular-nums;background:rgba(1,10,19,.7);
+ border:1px solid #1e2d3d;padding:10px 14px;border-radius:6px}
+.num b{color:#c89b3c}
+.sgroup{border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;background:rgba(1,10,19,.55)}
+.sgroup h3{font-size:calc(30px*var(--k,1));color:#c89b3c;margin-bottom:4px}
+.vrow{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid #1e2d3d}
+.vrow:first-of-type{border-top:0}
+.shead{flex:0 0 calc(118px*var(--k,1));display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ border-left:4px solid;padding-left:10px}
+.scount{font-size:calc(22px*var(--k,1));color:#a09b8c}
+.tiles{flex:1;display:flex;flex-wrap:wrap;gap:12px 8px}
+.tile{width:calc(100px*var(--k,1));display:flex;flex-direction:column;align-items:center;gap:6px;
+ font-size:calc(17px*var(--k,1));line-height:1.25;text-align:center;color:#cdd6e0;word-break:keep-all}
+.tile img,.noicon{width:calc(76px*var(--k,1));height:calc(76px*var(--k,1));border:3px solid;border-radius:4px}
+.badge.partial{background:transparent;color:#d9a326;border:2px solid #d9a326;margin-left:8px}
+.tile em{font-style:normal;font-size:calc(14px*var(--k,1));color:#d9a326;border:1px solid #d9a326;border-radius:3px;
+ padding:0 4px;white-space:nowrap}
+.noicon{display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k,1));background:#1e2d3d}
+.foot{margin-top:auto;font-size:calc(20px*var(--k,1));color:#5b6b7d}
+</style></head><body><div class="card"><div class="bg" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Taric_0.jpg')"></div><h2>조정된 챔피언</h2><div class="item"><div class="name">바루스(추가 패치) <span class="badge" style="background:#d9a326">조정</span></div><p class="desc">추가 패치에서 Q가 첫 대상 이후에도 피해량이 줄지 않던 버그를 고치고, 보상으로 기본 지속 효과와 Q 최소 피해량을 올렸다. 버그 수정으로 약해진 만큼 보상 상향이 붙어 조정이다</p><p class="quote">“해당 버그를 수정하였으며, 보상으로 바루스를 상향했습니다.”</p><div class="num">처치/처치 관여 시 기본 지속 효과 추가 공격력 및 주문력: 공격 속도 10%당 1.1의 추가 공격력 및 주문력 ⇒ 공격 속도 10%당 1.4의 추가 공격력 및 주문력</div><div class="num">Q - 꿰뚫는 화살 최소 피해량: 50~230 ⇒ 50~250</div></div><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/Taric.png">타릭 <span class="badge" style="background:#d9a326">조정</span></div><p class="desc">수치 변경 없이, 아군이 대상 지정 불가 상태여도 Q·E·R이 정상적으로 사용되도록 바뀌었다</p><div class="num"><b>Q - 별빛 손길</b> 사용 판정: 이제 아군이 대상 지정 불가 상태일 때도 Q - 별빛 손길이 정상적으로 사용됩니다.</div><div class="num"><b>E - 황홀한 강타</b> 사용 판정: 이제 아군이 대상 지정 불가 상태일 때도 E - 황홀한 강타가 정상적으로 사용됩니다.</div><div class="num"><b>E - 황홀한 강타</b> 툴팁: 업데이트되어 &#x27;사라진 아군에게서는 황홀한 강타가 사용되지 않습니다.&#x27;라는 설명이 추가되었습니다.</div><div class="num"><b>R - 우주의 광휘</b> 사용 판정: 이제 아군이 대상 지정 불가 상태일 때도 R - 우주의 광휘가 정상적으로 사용됩니다.</div></div><div class="foot">LoL 26.21 패치 · 12</div></div><script>(()=>{const c=document.querySelector('.card'),r=document.documentElement;let k=0.76;r.style.setProperty('--k',k);const over=()=>c.scrollHeight>c.clientHeight+1;while(over()&&k>0.7){k=Math.round((k-0.02)*100)/100;r.style.setProperty('--k',k)}document.body.dataset.fit=over()?'overflow':'ok';document.body.dataset.k=k})()</script></body></html>

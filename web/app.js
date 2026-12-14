@@ -158,18 +158,41 @@ async function approve() {
 }
 
 function showResult(r) {
-  const base = `${API}/api/file/${S.runId}`;
-  const pngs = r.files.filter((f) => f.endsWith(".png"));
-  $("result-msg").textContent = `카드 ${r.files.filter((f) => f.endsWith(".html")).length}장, PNG ${pngs.length}장`;
+  renderCards(`${API}/api/file/${S.runId}/07_build`, r.files.filter((f) => f.endsWith(".png")),
+              `${API}/api/file/${S.runId}/run_log.md`);
+  $("result-msg").textContent = `카드 ${r.files.filter((f) => f.endsWith(".html")).length}장, PNG ${r.files.filter((f) => f.endsWith(".png")).length}장`;
+}
+
+function renderCards(base, pngs, logUrl) {
   $("pngs").replaceChildren(...pngs.map((f) => {
-    const a = document.createElement("a"); a.href = `${base}/07_build/${f}`; a.target = "_blank";
+    const a = document.createElement("a"); a.href = `${base}/${f}`; a.target = "_blank";
     const img = document.createElement("img"); img.src = a.href; img.alt = f; img.loading = "lazy";
     a.append(img); return a;
   }));
-  $("open-index").href = `${base}/07_build/index.html`;
-  $("open-log").href = `${base}/run_log.md`;
+  $("open-index").href = `${base}/index.html`;
+  $("open-log").href = logUrl;
   $("result").hidden = false;
   $("result").scrollIntoView();
+}
+
+// 저장본: 이미 승인·빌드한 패치는 원문 지문이 같으면 모델을 부르지 않고 그대로 보여 준다.
+// 원문이 바뀌었으면(핫픽스가 같은 페이지에 덧붙음) 새로 만든다.
+async function tryCache() {
+  const idx = await fetch("examples/index.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!Object.keys(idx).length) return false;
+  const src = await post("/api/source", {url: S.url}).catch(() => ({ok: false}));
+  if (!src.ok) return false;
+  const saved = idx[src.version];
+  if (!saved) return false;
+  if (saved.source_sha256 !== src.source_sha256) {
+    log("plan", `${src.version} 저장본이 있지만 원문이 바뀌었습니다(핫픽스 등). 새로 만듭니다.`);
+    return false;
+  }
+  document.querySelectorAll("#steps li").forEach((li) => { li.className = "done"; });
+  log("ok", `저장본 사용: ${src.version} (승인 ${saved.approved_at}, ${saved.source === "web" ? "웹 앱" : "하네스"}). 원문 지문이 같아 모델을 부르지 않았습니다(모델 호출 0회).`);
+  renderCards(`examples/${src.version}`, saved.cards, `examples/${src.version}/run_log.md`);
+  $("result-msg").textContent = `저장본 카드 ${saved.cards.length}장 (다시 만들려면 원문이 바뀌어야 합니다)`;
+  return true;
 }
 
 async function rewrite() {
@@ -215,7 +238,7 @@ $("start").addEventListener("submit", (e) => {
   $("go").disabled = true;
   S.timer = setInterval(meters, 1000);
   log("plan", `시작: ${S.url} (서버가 잠들어 있으면 첫 응답까지 1분쯤 걸립니다)`);
-  loop().catch((err) => stop(`오류: ${err.message}`));
+  tryCache().then((hit) => (hit ? finish() : loop())).catch((err) => stop(`오류: ${err.message}`));
 });
 $("btn-approve").onclick = approve;
 $("btn-rewrite").onclick = rewrite;

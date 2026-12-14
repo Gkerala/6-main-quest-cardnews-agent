@@ -1,0 +1,24 @@
+{
+  "version": "26.20",
+  "url": "https://www.leagueoflegends.com/ko-kr/news/game-updates/league-of-legends-patch-26-20-notes/",
+  "title": "리그 오브 레전드 26.20 패치 노트",
+  "source_sha256": "f91194a557dad4f09050ad4f188bf1cf0a60693b4a88930e3d7de8d78a7f4fc3",
+  "approved_at": "2026-12-14T14:44:15",
+  "source": "harness",
+  "cards": [
+    "card_01.png",
+    "card_02.png",
+    "card_03.png",
+    "card_04.png",
+    "card_05.png",
+    "card_06.png",
+    "card_07.png",
+    "card_08.png",
+    "card_09.png",
+    "card_10.png",
+    "card_11.png",
+    "card_12.png",
+    "card_13.png",
+    "card_14.png"
+  ]
+}

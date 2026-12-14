@@ -1,0 +1,22 @@
+{
+  "version": "26.22",
+  "url": "https://www.leagueoflegends.com/ko-kr/news/game-updates/league-of-legends-patch-26-22-notes/",
+  "title": "리그 오브 레전드 26.22 패치 노트",
+  "source_sha256": "d17457969683d81197818cf20ea8c976d808395f7c214545a6ba879e0fd2e70b",
+  "approved_at": "2026-12-14T14:33:57",
+  "source": "harness",
+  "cards": [
+    "card_01.png",
+    "card_02.png",
+    "card_03.png",
+    "card_04.png",
+    "card_05.png",
+    "card_06.png",
+    "card_07.png",
+    "card_08.png",
+    "card_09.png",
+    "card_10.png",
+    "card_11.png",
+    "card_12.png"
+  ]
+}
