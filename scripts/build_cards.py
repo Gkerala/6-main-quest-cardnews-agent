@@ -347,40 +347,50 @@ def source_card(meta, dd):
                 f'Riot Games, Inc.의 상표 또는 등록 상표입니다.</p>')
 
 
+# 카드 묶음 보기(캐러셀): 가운데 카드가 앞, 이전·다음 카드는 뒤에 작게 겹쳐 보인다. 넘기는 버튼은 가운데 카드 양옆.
+# 웹 앱(web/app.js의 carousel)과 같은 모양이다.
 CAROUSEL_CSS = (
-    "body{margin:0;height:100vh;background:#111;color:#a9b4c2;font-family:sans-serif;display:flex;flex-direction:column}"
-    ".track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;outline:none}"
+    "body{margin:0;height:100vh;background:#111;color:#a9b4c2;font-family:sans-serif;display:flex;flex-direction:column;overflow:hidden}"
+    ".stage{position:relative;flex:1;min-height:0}"
+    ".track{position:absolute;inset:0;display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;"
+    "scroll-behavior:smooth;scrollbar-width:none;outline:none;padding-inline:calc(50% - var(--cw)*.3)}"
     ".track::-webkit-scrollbar{display:none}"
-    ".slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}"
-    f"iframe{{border:0;width:{W}px;height:{H}px;flex:none;transition:transform .35s,opacity .35s;opacity:.5}}"
-    "iframe.on{opacity:1}"
-    "nav{display:flex;gap:16px;align-items:center;justify-content:center;padding:10px}"
-    "button{width:48px;height:48px;border-radius:50%;border:0;background:#c89b3c;color:#0a1428;font-size:28px;cursor:pointer}"
-    "button:disabled{opacity:.25;cursor:default}"
-    "@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}iframe{transition:none}}")
+    ".slide{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.6);flex:0 0 var(--cw);height:var(--ch);margin-inline:calc(var(--cw)*-.2);scroll-snap-align:center;"
+    "scroll-snap-stop:always;cursor:pointer;transition:transform .4s,opacity .4s,filter .4s;transform:scale(.78);opacity:0;z-index:1}"
+    ".slide.near{opacity:.75;filter:brightness(.45);z-index:2}"
+    ".slide.on{transform:none;opacity:1;filter:none;z-index:3;cursor:default}"
+    f"iframe{{position:absolute;left:0;top:0;border:0;width:{W}px;height:{H}px;transform-origin:0 0;pointer-events:none}}"
+    ".nav{position:absolute;top:50%;z-index:4;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;"
+    "background:#c89b3c;color:#0a1428;font-size:30px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}"
+    ".nav:disabled{opacity:.25;cursor:default}"
+    "#pv{right:calc(50% + var(--cw)/2 + 14px)}#nx{left:calc(50% + var(--cw)/2 + 14px)}"
+    "#n{text-align:center;padding:10px}"
+    "@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.slide{transition:none}}")
 CAROUSEL_JS = (
-    "const t=document.querySelector('.track'),fs=[...t.querySelectorAll('iframe')],n=document.getElementById('n'),"
-    "pv=document.getElementById('pv'),nx=document.getElementById('nx');"
-    "const idx=()=>Math.round(t.scrollLeft/t.clientWidth);"
-    f"function fit(){{const s=Math.min(1,t.clientWidth/{W},t.clientHeight/{H});"
-    "fs.forEach(f=>{f.style.transform=`scale(${s})`;});upd()}"
-    "function upd(){const i=idx();fs.forEach((f,k)=>f.classList.toggle('on',k===i));n.textContent=`${i+1} / ${fs.length}`;"
-    "pv.disabled=i<=0;nx.disabled=i>=fs.length-1}"
-    "let cur=0,tm;const go=d=>{cur=Math.max(0,Math.min(fs.length-1,cur+d));t.scrollTo({left:cur*t.clientWidth})};"
-    "pv.onclick=()=>go(-1);nx.onclick=()=>go(1);t.addEventListener('scroll',()=>{upd();clearTimeout(tm);tm=setTimeout(()=>cur=idx(),150)},{passive:true});"
+    "const st=document.querySelector('.stage'),t=document.querySelector('.track'),ss=[...t.querySelectorAll('.slide')],"
+    "n=document.getElementById('n'),pv=document.getElementById('pv'),nx=document.getElementById('nx');"
+    "let cur=0,tm;const step=()=>ss.length>1?ss[1].offsetLeft-ss[0].offsetLeft:1,idx=()=>Math.round(t.scrollLeft/step());"
+    f"function fit(){{const s=Math.min(1,(st.clientHeight-30)/{H},st.clientWidth*.62/{W});"
+    f"st.style.setProperty('--cw',{W}*s+'px');st.style.setProperty('--ch',{H}*s+'px');"
+    "ss.forEach(e=>e.firstChild.style.transform=`scale(${s})`);t.scrollLeft=cur*step();upd()}"
+    "function upd(){const i=idx();ss.forEach((e,k)=>{e.classList.toggle('on',k===i);e.classList.toggle('near',Math.abs(k-i)===1)});"
+    "n.textContent=`${i+1} / ${ss.length}`;pv.disabled=i<=0;nx.disabled=i>=ss.length-1}"
+    "const go=d=>{cur=Math.max(0,Math.min(ss.length-1,cur+d));t.scrollTo({left:cur*step()})};"
+    "pv.onclick=()=>go(-1);nx.onclick=()=>go(1);ss.forEach((e,k)=>e.onclick=()=>go(k-cur));"
+    "t.addEventListener('scroll',()=>{upd();clearTimeout(tm);tm=setTimeout(()=>cur=idx(),150)},{passive:true});"
     "addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}});"
     "addEventListener('resize',fit);fit();t.focus()")
 
 
 def carousel_page(title, count):
-    """카드 묶음 보기: 인스타그램처럼 좌우로 넘기는 캐러셀(CSS 스크롤 스냅 + 버튼·방향키, 터치는 밀기)."""
+    """카드 묶음 보기: 좌우로 넘기는 캐러셀(CSS 스크롤 스냅 + 버튼·방향키·터치, 옆 카드 누르면 그 카드로)."""
     slides = "".join(f'<div class="slide"><iframe src="card_{i:02d}.html" title="카드 {i}" loading="lazy"></iframe></div>'
                      for i in range(1, count + 1))
     return (f'<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(title)}</title><style>{CAROUSEL_CSS}</style>'
-            f'<body><div class="track" tabindex="0" aria-label="카드뉴스, 좌우로 넘기기">{slides}</div>'
-            f'<nav><button id="pv" aria-label="이전 카드">‹</button><span id="n" aria-live="polite"></span>'
-            f'<button id="nx" aria-label="다음 카드">›</button></nav><script>{CAROUSEL_JS}</script></body></html>')
+            f'<body><div class="stage"><div class="track" tabindex="0" aria-label="카드뉴스, 좌우로 넘기기">{slides}</div>'
+            f'<button class="nav" id="pv" aria-label="이전 카드">‹</button><button class="nav" id="nx" aria-label="다음 카드">›</button></div>'
+            f'<div id="n" aria-live="polite"></div><script>{CAROUSEL_JS}</script></body></html>')
 
 
 def find_browser():

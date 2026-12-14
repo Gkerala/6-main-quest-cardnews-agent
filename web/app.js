@@ -169,36 +169,49 @@ function renderCards(base, pngs, logUrl) {
     const img = document.createElement("img"); img.src = a.href; img.alt = f; img.loading = "lazy";
     a.append(img); return a;
   }));
-  $("pngs").scrollLeft = 0; carCur = 0; carUpdate();
+  carCur = 0;
   $("open-index").href = `${base}/index.html`;
   $("open-log").href = logUrl;
   $("result").hidden = false;
+  carFit();
   $("result").scrollIntoView();
 }
 
-// 캐러셀: 결과 카드를 인스타그램처럼 좌우로 넘긴다(CSS 스크롤 스냅 + 버튼·방향키, 터치는 밀기).
-function carIndex() { const t = $("pngs"); return t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0; }
-function carUpdate() {
-  const imgs = $("pngs").querySelectorAll("img"), i = carIndex();
-  imgs.forEach((img, k) => img.classList.toggle("on", k === i));
-  $("car-n").textContent = imgs.length ? `${i + 1} / ${imgs.length}` : "";
-  document.querySelector(".car .prev").disabled = i <= 0;
-  document.querySelector(".car .next").disabled = i >= imgs.length - 1;
-}
+// 캐러셀: 가운데 카드가 앞, 이전·다음 카드는 뒤에 작게 겹쳐 보인다(CSS 스크롤 스냅 + 버튼·방향키·터치, 옆 카드 누르면 그 카드로).
+// 빌드 index.html(build_cards.py의 carousel_page)과 같은 모양이다.
 let carCur = 0, carTm;  // 빠르게 여러 번 눌러도 누른 만큼 넘어가게 목표 장을 따로 센다
+const carSlides = () => [...$("pngs").children];
+function carStep() { const s = carSlides(); return s.length > 1 ? s[1].offsetLeft - s[0].offsetLeft : 1; }
+function carIndex() { return Math.round($("pngs").scrollLeft / carStep()); }
+function carFit() {
+  const car = document.querySelector(".car");
+  car.style.setProperty("--cw", `${Math.min(car.clientHeight * 0.8, car.clientWidth * 0.62)}px`);  // 카드 비율 1080:1350
+  $("pngs").scrollLeft = carCur * carStep(); carUpdate();
+}
+function carUpdate() {
+  const s = carSlides(), i = carIndex();
+  s.forEach((a, k) => { a.classList.toggle("on", k === i); a.classList.toggle("near", Math.abs(k - i) === 1); });
+  $("car-n").textContent = s.length ? `${i + 1} / ${s.length}` : "";
+  document.querySelector(".car .prev").disabled = i <= 0;
+  document.querySelector(".car .next").disabled = i >= s.length - 1;
+}
 function carGo(d) {
-  const t = $("pngs"), n = t.querySelectorAll("img").length;
-  carCur = Math.max(0, Math.min(n - 1, carCur + d)); t.scrollTo({ left: carCur * t.clientWidth });
+  carCur = Math.max(0, Math.min(carSlides().length - 1, carCur + d));
+  $("pngs").scrollTo({ left: carCur * carStep() });
 }
 document.querySelector(".car .prev").onclick = () => carGo(-1);
 document.querySelector(".car .next").onclick = () => carGo(1);
+$("pngs").addEventListener("click", (e) => {  // 뒤에 있는 카드를 누르면 그 카드로 넘어가고, 가운데 카드는 원본을 연다
+  const k = carSlides().indexOf(e.target.closest("a"));
+  if (k >= 0 && k !== carCur) { e.preventDefault(); carGo(k - carCur); }
+});
 $("pngs").addEventListener("scroll", () => {
   carUpdate(); clearTimeout(carTm); carTm = setTimeout(() => { carCur = carIndex(); }, 150);
 }, { passive: true });
 $("pngs").addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); carGo(e.key === "ArrowLeft" ? -1 : 1); }
 });
-window.addEventListener("resize", carUpdate);
+window.addEventListener("resize", carFit);
 
 // 저장본: 이미 승인·빌드한 패치는 원문 지문이 같으면 모델을 부르지 않고 그대로 보여 준다.
 // 원문이 바뀌었으면(핫픽스가 같은 페이지에 덧붙음) 새로 만든다.
