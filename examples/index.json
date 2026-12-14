@@ -20,7 +20,17 @@
       "card_11.png",
       "card_12.png",
       "card_13.png",
-      "card_14.png"
+      "card_14.png",
+      "card_15.png",
+      "card_16.png",
+      "card_17.png",
+      "card_18.png",
+      "card_19.png",
+      "card_20.png",
+      "card_21.png",
+      "card_22.png",
+      "card_23.png",
+      "card_24.png"
     ]
   },
   "26.21": {
@@ -46,7 +56,27 @@
       "card_13.png",
       "card_14.png",
       "card_15.png",
-      "card_16.png"
+      "card_16.png",
+      "card_17.png",
+      "card_18.png",
+      "card_19.png",
+      "card_20.png",
+      "card_21.png",
+      "card_22.png",
+      "card_23.png",
+      "card_24.png",
+      "card_25.png",
+      "card_26.png",
+      "card_27.png",
+      "card_28.png",
+      "card_29.png",
+      "card_30.png",
+      "card_31.png",
+      "card_32.png",
+      "card_33.png",
+      "card_34.png",
+      "card_35.png",
+      "card_36.png"
     ]
   },
   "26.22": {
@@ -69,7 +99,20 @@
       "card_10.png",
       "card_11.png",
       "card_12.png",
-      "card_13.png"
+      "card_13.png",
+      "card_14.png",
+      "card_15.png",
+      "card_16.png",
+      "card_17.png",
+      "card_18.png",
+      "card_19.png",
+      "card_20.png",
+      "card_21.png",
+      "card_22.png",
+      "card_23.png",
+      "card_24.png",
+      "card_25.png",
+      "card_26.png"
     ],
     "note": "배포 웹 앱(gemini 원고, 사람 승인). 서버 빌드가 600초 제한에 걸려 같은 승인 원고를 로컬 Chrome으로 빌드"
   },
@@ -91,7 +134,16 @@
       "card_08.png",
       "card_09.png",
       "card_10.png",
-      "card_11.png"
+      "card_11.png",
+      "card_12.png",
+      "card_13.png",
+      "card_14.png",
+      "card_15.png",
+      "card_16.png",
+      "card_17.png",
+      "card_18.png",
+      "card_19.png",
+      "card_20.png"
     ]
   },
   "26.24": {
@@ -113,7 +165,21 @@
       "card_09.png",
       "card_10.png",
       "card_11.png",
-      "card_12.png"
+      "card_12.png",
+      "card_13.png",
+      "card_14.png",
+      "card_15.png",
+      "card_16.png",
+      "card_17.png",
+      "card_18.png",
+      "card_19.png",
+      "card_20.png",
+      "card_21.png",
+      "card_22.png",
+      "card_23.png",
+      "card_24.png",
+      "card_25.png",
+      "card_26.png"
     ]
   }
 }

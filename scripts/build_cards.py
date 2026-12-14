@@ -34,9 +34,9 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#0a1428;color:#f0e6d2;
 .bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.3),#0a1428 70%)}}
 .card>*:not(.bg){{position:relative}}
 .kicker{{font-size:calc(26px*var(--k,1));letter-spacing:4px;color:#c89b3c}}
-h1{{font-size:calc(76px*var(--k,1));line-height:1.2;color:#f0e6d2}}
+h1{{font-size:calc(92px*var(--k,1));letter-spacing:-1px;line-height:1.2;color:#f0e6d2}}
 h2{{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c89b3c;padding-bottom:18px}}
-.lead{{font-size:calc(32px*var(--k,1));line-height:1.6;color:#cdd6e0}}
+.lead{{font-size:calc(36px*var(--k,1));line-height:1.55;color:#cdd6e0}}
 .item{{display:flex;flex-direction:column;gap:10px}}
 .name{{display:flex;align-items:center;gap:16px;font-size:calc(36px*var(--k,1));font-weight:700}}
 .name img{{width:64px;height:64px;border:2px solid #c89b3c}}
@@ -61,7 +61,49 @@ h2{{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c8
 .tile em{{font-style:normal;font-size:calc(14px*var(--k,1));color:#d9a326;border:1px solid #d9a326;border-radius:3px;
  padding:0 4px;white-space:nowrap}}
 .noicon{{display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k,1));background:#1e2d3d}}
-.foot{{margin-top:auto;font-size:calc(20px*var(--k,1));color:#5b6b7d}}
+.hero{{position:relative;margin:-72px -64px 0;height:calc(400px*var(--k,1));min-height:300px;padding:0 64px 34px;
+ display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:#0a1428 center 20%/cover no-repeat}}
+.hero::before{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.05) 0%,rgba(10,20,40,.55) 55%,#0a1428 100%)}}
+.hero>*{{position:relative}}
+.hero.plain{{height:auto;min-height:0;padding-top:96px;background:linear-gradient(160deg,#10243d,#0a1428)}}
+.kick{{font-size:calc(26px*var(--k,1));color:#c89b3c;font-weight:700}}
+.who{{display:flex;align-items:center;gap:26px}}
+.who img{{width:calc(132px*var(--k,1));height:calc(132px*var(--k,1));border:4px solid #c89b3c;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}}
+.nm{{font-size:calc(72px*var(--k,1));font-weight:900;line-height:1.05;letter-spacing:-1px;text-shadow:0 2px 12px rgba(0,0,0,.6)}}
+.vb{{display:flex;gap:10px;margin-top:12px}}
+.vb .badge{{font-size:calc(30px*var(--k,1));padding:6px 18px}}
+.desc2{{font-size:calc(34px*var(--k,1));line-height:1.45;font-weight:500;color:#f0e6d2;word-break:keep-all}}
+.quote2{{font-size:calc(25px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:4px solid #785a28;padding-left:18px;word-break:keep-all}}
+.rows{{display:flex;flex-direction:column;gap:16px}}
+.row{{background:rgba(1,10,19,.72);border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;display:flex;flex-direction:column;gap:8px}}
+.lab{{font-size:calc(25px*var(--k,1));color:#c89b3c;font-weight:700}}
+.ba{{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline}}
+.tag{{font-size:calc(20px*var(--k,1));font-weight:700;padding:2px 10px;border-radius:4px;white-space:nowrap}}
+.tag.b{{color:#a09b8c;border:1px solid #3c4a5c}}
+.tag.a{{color:#0a1428}}
+.b4{{font-size:calc(28px*var(--k,1));line-height:1.4;color:#8c96a3;font-variant-numeric:tabular-nums;word-break:keep-all}}
+.af{{font-size:calc(34px*var(--k,1));line-height:1.35;color:#f0e6d2;font-weight:700;font-variant-numeric:tabular-nums;word-break:keep-all}}
+.tx{{font-size:calc(28px*var(--k,1));line-height:1.45;color:#dfe6ee;word-break:keep-all}}
+.af mark{{background:none;color:#f5c542;border-bottom:3px solid #f5c542}}
+.cover-b{{margin-top:auto;display:flex;flex-direction:column;gap:28px}}
+.ccs{{display:flex;gap:44px}}
+.cc{{display:flex;flex-direction:column}}
+.cc b{{font-size:calc(110px*var(--k,1));line-height:1;font-weight:900}}
+.cc span{{font-size:calc(30px*var(--k,1));color:#cdd6e0;font-weight:700}}
+.faces{{display:flex;flex-wrap:wrap;gap:10px}}
+.faces img,.faces .noicon{{width:calc(88px*var(--k,1));height:calc(88px*var(--k,1));border:3px solid;border-radius:6px}}
+.pair{{display:flex;flex-direction:column;gap:22px}}
+.pair .hero{{height:auto;min-height:0;padding:56px 64px 22px;background-position:center 25%}}
+.pair .hero+*{{margin-top:0}}
+.pair .rows+.hero{{margin:10px -64px 0;padding-top:30px}}
+.pair .rows+.hero .kick{{display:none}}
+.pair .rows{{gap:12px}}
+.pair .row{{padding:12px 20px;gap:4px}}
+.pair .who img{{width:calc(100px*var(--k,1));height:calc(100px*var(--k,1))}}
+.pair .nm{{font-size:calc(58px*var(--k,1))}}
+.pair .desc2{{font-size:calc(30px*var(--k,1))}}
+.cont{{font-size:calc(22px*var(--k,1));color:#a09b8c}}
+.foot{{margin-top:auto;font-size:calc(22px*var(--k,1));color:#5b6b7d;display:flex;justify-content:space-between}}
 """
 
 
@@ -148,6 +190,17 @@ def summary_body(card, dd, cats):
     return "".join(sections)
 
 
+def cover_counts(items, dd):
+    """표지: 판정별 개수를 크게 + 바뀐 챔피언·아이템 초상화 줄(공식 패치 요약 이미지처럼 그림이 먼저 보이게)."""
+    if not items:
+        return ""
+    groups = [(v, [it for it in items if base_verdict(it.get("verdict")) == v]) for v in VERDICT_ORDER]
+    groups = [(v, g) for v, g in groups if g]
+    counts = "".join(f'<div class="cc"><b style="color:{BADGE[v]}">{len(g)}</b><span>{esc(v)}</span></div>' for v, g in groups)
+    faces = "".join(tile_icon(it, dd, BADGE[v]) for v, g in groups for it in g)
+    return f'<div class="cover-b"><div class="ccs">{counts}</div><div class="faces">{faces}</div></div>'
+
+
 def sub_tag(v):
     """'체계 · 상향'의 보조 방향을 그 방향 색으로."""
     if SUB not in (v or ""):
@@ -167,25 +220,121 @@ def render(card, meta, dd, foot, cats=None):
     cats = cats or {}
     t = card["type"]
     if t == "cover":
-        bg = next((image(it, dd)[1] for it in card.get("items", []) if image(it, dd)[1]), None)
+        items = card.get("_summary", [])
+        bg = next((image(it, dd)[1] for it in items if image(it, dd)[1]), None)
         return page(f'<div class="kicker">PATCH {esc(meta["version"])} · {esc(meta["date"])}</div>'
-                    f'<h1>{esc(card.get("headline"))}</h1><p class="lead">{esc(card.get("body"))}</p>{foot}', bg)
+                    f'<h1>{esc(card.get("headline"))}</h1><p class="lead">{esc(card.get("body"))}</p>'
+                    f'{cover_counts(items, dd)}{foot}', bg)
     if t == "summary":
         return page(f'<h2>{esc(card.get("headline") or "한눈에 보기")}</h2>{summary_body(card, dd, cats)}{foot}')
-    blocks, bg = [], None
+    raise ValueError("changes 카드는 change_pages()로 나눠 그린다")
+
+
+ARROW = "⇒"
+PAGE_CHAR_BUDGET = 560  # ponytail: 한 장에 넣을 수치 줄 글자 수 어림. 넘으면 다음 장으로 잇는다(실제 넘침은 FIT_JS가 줄여 맞춤)
+
+
+def num_row(n, color):
+    """원문 줄을 글자 그대로 나눠 보여 준다: '능력치: 이전 ⇒ 이후' → 라벨 + 이전/이후. ⇒가 없으면 한 줄."""
+    label, line = n.get("label") or "", n.get("line") or ""
+    if ARROW not in line:
+        return f'<div class="row"><div class="lab">{esc(label)}</div><div class="tx">{esc(line)}</div></div>' if label else \
+               f'<div class="row"><div class="tx">{esc(line)}</div></div>'
+    head, _, after = line.partition(ARROW)
+    stat, sep, before = head.partition(": ")
+    if not sep:
+        stat, before = "", head
+    lab = " · ".join(x for x in (label, stat) if x)
+    return (f'<div class="row">{f"<div class={chr(34)}lab{chr(34)}>{esc(lab)}</div>" if lab else ""}<div class="ba">'
+            f'<span class="tag b">이전</span><span class="b4">{esc(before.strip())}</span>'
+            f'<span class="tag a" style="background:{color}">이후</span><span class="af">{mark_changes(before, after)}</span></div></div>')
+
+
+NUM_TOKEN = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def mark_changes(before, after):
+    """이후 값에서 이전과 달라진 숫자만 강조한다(자리끼리 비교, 새로 생긴 숫자도 강조). 글자는 그대로."""
+    old = NUM_TOKEN.findall(before)
+    out, pos = [], 0
+    for i, m in enumerate(NUM_TOKEN.finditer(after.strip())):
+        out.append(esc(after.strip()[pos:m.start()]))
+        tok = m.group(0)
+        out.append(esc(tok) if i < len(old) and old[i] == tok else f"<mark>{esc(tok)}</mark>")
+        pos = m.end()
+    out.append(esc(after.strip()[pos:]))
+    return "".join(out)
+
+
+ROW_COST = 70  # 줄 하나의 고정 높이(라벨·이전/이후 태그·여백)를 글자 수로 환산한 값
+
+
+def chunk_numbers(nums, head=0):
+    """수치 줄을 장마다 나눈다. head = 첫 장의 설명·인용 글자 수(그만큼 첫 장 자리가 적다)."""
+    pages, cur, size = [], [], head
+    for n in nums:
+        ln = len(n.get("line", "")) + len(n.get("label", "")) + ROW_COST
+        if cur and size + ln > PAGE_CHAR_BUDGET:
+            pages.append(cur); cur, size = [], 0
+        cur.append(n); size += ln
+    return pages + [cur] if cur or not pages else pages
+
+
+PAIR_BUDGET = 540  # 수치 줄 2개 이하인 이웃 항목 둘의 글자 합이 이 안이면 한 장에 담는다(원고 순서 유지)
+PAIR_MAX_ROWS = 2
+
+
+def item_cost(it):
+    return len(it.get("body") or "") + len(it.get("evidence") or "") + sum(
+        len(n.get("line", "")) + len(n.get("label", "")) + ROW_COST for n in it.get("numbers", []))
+
+
+def is_small(it):
+    return len(it.get("numbers", [])) <= PAIR_MAX_ROWS
+
+
+def item_block(card, it, dd, nums, first=True, kick_extra=""):
+    """항목 하나: 스플래시 머리(초상화·이름·판정) + 설명·인용(첫 장만) + 이전/이후 줄."""
+    icon, splash = image(it, dd)
+    color = BADGE.get(base_verdict(it.get("verdict")), "#c89b3c")
+    hero_bg = f' style="background-image:url(\'{esc(splash)}\')"' if splash else ""
+    who = (f'<div class="who">{f"<img src={chr(34)}{esc(icon)}{chr(34)}>" if icon else ""}'
+           f'<div><div class="nm">{esc(it.get("name"))}</div><div class="vb">{badge(it.get("verdict"))}</div></div></div>')
+    inner = (f'<div class="hero{"" if splash else " plain"}"{hero_bg}><div class="kick">{esc(card.get("headline"))}'
+             f'{kick_extra}</div>{who}</div>')
+    if first and it.get("body"):
+        inner += f'<p class="desc2">{esc(it.get("body"))}</p>'
+    if first and it.get("evidence"):
+        inner += f'<p class="quote2">“{esc(it.get("evidence"))}”</p>'
+    return inner + f'<div class="rows">{"".join(num_row(n, color) for n in nums)}</div>'
+
+
+def change_pages(card, dd):
+    """본문 카드 하나 → 큰 항목은 한 장(길면 이어지는 장), 작은 항목은 이웃한 작은 항목과 두 개씩 한 장. 내용은 원고 그대로."""
+    out, pending = [], None
     for it in card.get("items", []):
-        icon, splash = image(it, dd)
-        bg = bg or splash
-        nums = "".join(f'<div class="num"><b>{esc(n.get("label"))}</b> {esc(n.get("line"))}</div>'
-                       if n.get("label") else f'<div class="num">{esc(n.get("line"))}</div>'
-                       for n in it.get("numbers", []))
-        blocks.append(
-            f'<div class="item"><div class="name">{f"<img src={chr(34)}{esc(icon)}{chr(34)}>" if icon else ""}'
-            f'{esc(it.get("name"))} {badge(it.get("verdict"))}</div>'
-            + (f'<p class="desc">{esc(it.get("body"))}</p>' if it.get("body") else "")
-            + (f'<p class="quote">“{esc(it.get("evidence"))}”</p>' if it.get("evidence") else "")
-            + nums + "</div>")
-    return page(f'<h2>{esc(card.get("headline"))}</h2>{"".join(blocks)}{foot}', bg)
+        if is_small(it):
+            if pending is None or item_cost(pending) + item_cost(it) > PAIR_BUDGET:
+                if pending is not None:
+                    out.append(item_block(card, pending, dd, pending.get("numbers", [])))
+                pending = it
+                continue
+            out.append(f'<div class="pair">{item_block(card, pending, dd, pending.get("numbers", []))}'
+                       f'{item_block(card, it, dd, it.get("numbers", []))}</div>')
+            pending = None
+            continue
+        if pending is not None:  # 짝이 없던 작은 항목은 혼자 한 장
+            out.append(item_block(card, pending, dd, pending.get("numbers", [])))
+            pending = None
+        chunks = chunk_numbers(it.get("numbers", []), len(it.get("body") or "") + len(it.get("evidence") or ""))
+        for i, nums in enumerate(chunks):
+            inner = item_block(card, it, dd, nums, i == 0, " · 이어서" if i else "")
+            if len(chunks) > 1:
+                inner += f'<div class="cont">{i + 1} / {len(chunks)}</div>'
+            out.append(inner)
+    if pending is not None:
+        out.append(item_block(card, pending, dd, pending.get("numbers", [])))
+    return out
 
 
 def source_card(meta, dd):
@@ -240,9 +389,21 @@ def main():
     out = run / "07_build"
     out.mkdir(exist_ok=True)
     cats = {e["id"]: e["category"] for e in load(run / "04_judge.json", {"entries": []})["entries"]}
-    pages = [render(c, meta, dd, f'<div class="foot">LoL {esc(meta["version"])} 패치 · {i}</div>', cats)
-             for i, c in enumerate(draft["cards"], 1)] + [source_card(meta, dd)]
-    is_body = [c.get("type") == "changes" for c in draft["cards"]] + [False]
+    inners, is_body = [], []  # (내용, 본문 카드 묶음: "single"·"pair"·None)
+    for c in draft["cards"]:
+        if c.get("type") == "changes":
+            for inner in change_pages(c, dd):
+                inners.append(("body", inner)); is_body.append("pair" if inner.startswith('<div class="pair">') else "single")
+        elif c.get("type") == "cover":  # 표지에 판정별 개수·초상화를 쓰려고 한눈에 보기 항목을 함께 넘긴다(원고는 그대로)
+            summ = next((x.get("items", []) for x in draft["cards"] if x.get("type") == "summary"), [])
+            inners.append(({**c, "_summary": summ}, None)); is_body.append(None)
+        else:
+            inners.append((c, None)); is_body.append(None)
+    total = len(inners) + 1
+    foot = lambda i: f'<div class="foot"><span>LoL {esc(meta["version"])} 패치</span><span>{i} / {total}</span></div>'
+    pages = [page(inner + foot(i)) if kind == "body" else render(kind, meta, dd, foot(i), cats)
+             for i, (kind, inner) in enumerate(inners, 1)] + [source_card(meta, dd)]
+    is_body.append(None)
     browser = find_browser()
     errors = []
     files = [out / f"card_{i:02d}.html" for i in range(1, len(pages) + 1)]
@@ -254,11 +415,15 @@ def main():
     write([1] * len(pages))
     if browser:
         try:
-            # 1차: 본문 카드마다 맞는 배율을 재고, 가장 작은 값으로 통일
-            body_k = min([fit_status(browser, f.resolve())[1] for f, b in zip(files, is_body) if b] or [1])
-            write([body_k if b else 1 for b in is_body])
-            if body_k < 1:
-                print(f"본문 카드 글자 {body_k}배로 통일")
+            # 1차: 본문 카드마다 맞는 배율을 재고, 같은 모양(한 항목·두 항목) 안에서 가장 작은 값으로 통일
+            body_k = {}
+            for f, b in zip(files, is_body):
+                if b:
+                    body_k[b] = min(body_k.get(b, 1), fit_status(browser, f.resolve())[1])
+            write([body_k[b] if b else 1 for b in is_body])
+            for b, k in body_k.items():
+                if k < 1:
+                    print(f"본문 카드({'두 항목' if b == 'pair' else '한 항목'}) 글자 {k}배로 통일")
             for i, f in enumerate(files, 1):
                 screenshot(browser, f.resolve(), (out / f"card_{i:02d}.png").resolve())
                 fit, k = fit_status(browser, f.resolve())

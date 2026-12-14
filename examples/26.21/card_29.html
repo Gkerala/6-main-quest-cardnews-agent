@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#0a1428;color:#f0e6d2;
+ font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.card{position:relative;overflow:hidden;width:1080px;height:1350px;padding:72px 64px;display:flex;flex-direction:column;gap:28px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.3),#0a1428 70%)}
+.card>*:not(.bg){position:relative}
+.kicker{font-size:calc(26px*var(--k,1));letter-spacing:4px;color:#c89b3c}
+h1{font-size:calc(92px*var(--k,1));letter-spacing:-1px;line-height:1.2;color:#f0e6d2}
+h2{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c89b3c;padding-bottom:18px}
+.lead{font-size:calc(36px*var(--k,1));line-height:1.55;color:#cdd6e0}
+.item{display:flex;flex-direction:column;gap:10px}
+.name{display:flex;align-items:center;gap:16px;font-size:calc(36px*var(--k,1));font-weight:700}
+.name img{width:64px;height:64px;border:2px solid #c89b3c}
+.badge{font-size:calc(24px*var(--k,1));padding:4px 14px;white-space:nowrap;border-radius:6px;color:#fff;font-weight:700}
+.desc{font-size:calc(24px*var(--k,1));line-height:1.5;color:#cdd6e0}
+.quote{font-size:calc(22px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:3px solid #785a28;padding-left:14px}
+.num{font-size:calc(23px*var(--k,1));line-height:1.45;font-variant-numeric:tabular-nums;background:rgba(1,10,19,.7);
+ border:1px solid #1e2d3d;padding:10px 14px;border-radius:6px}
+.num b{color:#c89b3c}
+.sgroup{border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;background:rgba(1,10,19,.55)}
+.sgroup h3{font-size:calc(30px*var(--k,1));color:#c89b3c;margin-bottom:4px}
+.vrow{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid #1e2d3d}
+.vrow:first-of-type{border-top:0}
+.shead{flex:0 0 calc(118px*var(--k,1));display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ border-left:4px solid;padding-left:10px}
+.scount{font-size:calc(22px*var(--k,1));color:#a09b8c}
+.tiles{flex:1;display:flex;flex-wrap:wrap;gap:12px 8px}
+.tile{width:calc(100px*var(--k,1));display:flex;flex-direction:column;align-items:center;gap:6px;
+ font-size:calc(17px*var(--k,1));line-height:1.25;text-align:center;color:#cdd6e0;word-break:keep-all}
+.tile img,.noicon{width:calc(76px*var(--k,1));height:calc(76px*var(--k,1));border:3px solid;border-radius:4px}
+.badge.partial{background:transparent;color:#d9a326;border:2px solid #d9a326;margin-left:8px}
+.tile em{font-style:normal;font-size:calc(14px*var(--k,1));color:#d9a326;border:1px solid #d9a326;border-radius:3px;
+ padding:0 4px;white-space:nowrap}
+.noicon{display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k,1));background:#1e2d3d}
+.hero{position:relative;margin:-72px -64px 0;height:calc(400px*var(--k,1));min-height:300px;padding:0 64px 34px;
+ display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:#0a1428 center 20%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.05) 0%,rgba(10,20,40,.55) 55%,#0a1428 100%)}
+.hero>*{position:relative}
+.hero.plain{height:auto;min-height:0;padding-top:96px;background:linear-gradient(160deg,#10243d,#0a1428)}
+.kick{font-size:calc(26px*var(--k,1));color:#c89b3c;font-weight:700}
+.who{display:flex;align-items:center;gap:26px}
+.who img{width:calc(132px*var(--k,1));height:calc(132px*var(--k,1));border:4px solid #c89b3c;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.nm{font-size:calc(72px*var(--k,1));font-weight:900;line-height:1.05;letter-spacing:-1px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.vb{display:flex;gap:10px;margin-top:12px}
+.vb .badge{font-size:calc(30px*var(--k,1));padding:6px 18px}
+.desc2{font-size:calc(34px*var(--k,1));line-height:1.45;font-weight:500;color:#f0e6d2;word-break:keep-all}
+.quote2{font-size:calc(25px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:4px solid #785a28;padding-left:18px;word-break:keep-all}
+.rows{display:flex;flex-direction:column;gap:16px}
+.row{background:rgba(1,10,19,.72);border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.lab{font-size:calc(25px*var(--k,1));color:#c89b3c;font-weight:700}
+.ba{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline}
+.tag{font-size:calc(20px*var(--k,1));font-weight:700;padding:2px 10px;border-radius:4px;white-space:nowrap}
+.tag.b{color:#a09b8c;border:1px solid #3c4a5c}
+.tag.a{color:#0a1428}
+.b4{font-size:calc(28px*var(--k,1));line-height:1.4;color:#8c96a3;font-variant-numeric:tabular-nums;word-break:keep-all}
+.af{font-size:calc(34px*var(--k,1));line-height:1.35;color:#f0e6d2;font-weight:700;font-variant-numeric:tabular-nums;word-break:keep-all}
+.tx{font-size:calc(28px*var(--k,1));line-height:1.45;color:#dfe6ee;word-break:keep-all}
+.af mark{background:none;color:#f5c542;border-bottom:3px solid #f5c542}
+.cover-b{margin-top:auto;display:flex;flex-direction:column;gap:28px}
+.ccs{display:flex;gap:44px}
+.cc{display:flex;flex-direction:column}
+.cc b{font-size:calc(110px*var(--k,1));line-height:1;font-weight:900}
+.cc span{font-size:calc(30px*var(--k,1));color:#cdd6e0;font-weight:700}
+.faces{display:flex;flex-wrap:wrap;gap:10px}
+.faces img,.faces .noicon{width:calc(88px*var(--k,1));height:calc(88px*var(--k,1));border:3px solid;border-radius:6px}
+.pair{display:flex;flex-direction:column;gap:22px}
+.pair .hero{height:auto;min-height:0;padding:56px 64px 22px;background-position:center 25%}
+.pair .hero+*{margin-top:0}
+.pair .rows+.hero{margin:10px -64px 0;padding-top:30px}
+.pair .rows+.hero .kick{display:none}
+.pair .rows{gap:12px}
+.pair .row{padding:12px 20px;gap:4px}
+.pair .who img{width:calc(100px*var(--k,1));height:calc(100px*var(--k,1))}
+.pair .nm{font-size:calc(58px*var(--k,1))}
+.pair .desc2{font-size:calc(30px*var(--k,1))}
+.cont{font-size:calc(22px*var(--k,1));color:#a09b8c}
+.foot{margin-top:auto;font-size:calc(22px*var(--k,1));color:#5b6b7d;display:flex;justify-content:space-between}
+</style></head><body><div class="card"><div class="pair"><div class="hero" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/TwistedFate_0.jpg')"><div class="kick">조정된 챔피언</div><div class="who"><img src="https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/TwistedFate.png"><div><div class="nm">트위스티드 페이트</div><div class="vb"><span class="badge" style="background:#d9a326">조정</span></div></div></div></div><p class="desc2">R이 대상 지정 불가 유닛도 드러낸다</p><div class="rows"><div class="row"><div class="lab">R - 운명</div><div class="tx">시야 확보: 이제 대상 지정 불가 유닛을 드러냅니다.</div></div></div><div class="hero" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zaahen_0.jpg')"><div class="kick">조정된 챔피언</div><div class="who"><img src="https://ddragon.leagueoflegends.com/cdn/16.21.1/img/champion/Zaahen.png"><div><div class="nm">자헨</div><div class="vb"><span class="badge" style="background:#d9a326">조정</span></div></div></div></div><p class="desc2">Q 공격 도중 부활 상태에 들어가면 스킬이 끝나지 않던 버그를 고쳤다</p><div class="rows"><div class="row"><div class="tx">자헨이 Q - 다르킨의 글레이브로 공격하는 도중 부활 상태에 들어갈 경우 스킬이 정상적으로 완료되지 않던 버그를 수정했습니다.</div></div></div></div><div class="foot"><span>LoL 26.21 패치</span><span>29 / 36</span></div></div><script>(()=>{const c=document.querySelector('.card'),r=document.documentElement;let k=1;r.style.setProperty('--k',k);const over=()=>c.scrollHeight>c.clientHeight+1;while(over()&&k>0.7){k=Math.round((k-0.02)*100)/100;r.style.setProperty('--k',k)}document.body.dataset.fit=over()?'overflow':'ok';document.body.dataset.k=k})()</script></body></html>
