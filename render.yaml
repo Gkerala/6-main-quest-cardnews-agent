@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cardnews-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # 값은 Render 대시보드에서 직접 넣는다(저장소에 두지 않음)
+      - key: ALLOWED_ORIGINS
+        value: https://gkerala.github.io
+      - key: MAX_RUNS_PER_DAY
+        value: "10"

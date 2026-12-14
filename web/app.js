@@ -1,0 +1,229 @@
+// 에이전트 루프(브라우저): 모델이 계획 → 도구 호출 → 결과 관찰 → 다음 행동. 상태는 S 하나에 둔다.
+const API = new URLSearchParams(location.search).get("api") || window.CARDNEWS_API;
+const MAX_TURNS = 24;            // 종료 조건 ①: 모델 호출 상한
+const MAX_MS = 15 * 60 * 1000;   // 종료 조건 ②: 시간 상한(서버 쪽 무료 인스턴스 기상 시간 포함)
+const STEP_OF = {fetch_patch_notes: "A", load_ddragon: "B", read_official_summary: "B", submit_selection: "C",
+                 submit_draft: "E", request_approval: "H"};
+const $ = (id) => document.getElementById(id);
+let S = null;
+
+function newState(url) {
+  return {url, runId: null, contents: [{role: "user", parts: [{text:
+    `패치 노트 주소: ${url}\n진행 순서대로 카드뉴스 원고를 만들고 승인 요청까지 진행해.`}]}],
+    calls: 0, tokens: 0, rollbacks: 0, started: Date.now(), timer: null};
+}
+
+async function post(path, body) {
+  const r = await fetch(API + path, {method: "POST", headers: {"Content-Type": "application/json"},
+                                     body: JSON.stringify({run_id: S && S.runId, ...body})});
+  const data = await r.json().catch(() => ({error: `HTTP ${r.status}`}));
+  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
+}
+
+// ---------- 화면 ----------
+function log(kind, title, detail) {
+  const li = document.createElement("li");
+  li.className = kind;
+  const t = document.createElement("div");
+  t.textContent = `[${new Date().toLocaleTimeString()}] ${title}`;
+  li.append(t);
+  if (detail !== undefined) {
+    const d = document.createElement("details");
+    const s = document.createElement("summary");
+    s.textContent = "자세히";
+    const pre = document.createElement("pre");
+    pre.textContent = typeof detail === "string" ? detail : JSON.stringify(detail, null, 2).slice(0, 6000);
+    d.append(s, pre);
+    li.append(d);
+  }
+  $("log").append(li);
+  li.scrollIntoView({block: "nearest"});
+}
+
+function step(s, cls) {
+  const li = document.querySelector(`#steps li[data-s="${s}"]`);
+  if (li) li.className = cls;
+}
+
+function meters() {
+  $("m-calls").textContent = S.calls;
+  $("m-tokens").textContent = S.tokens.toLocaleString();
+  $("m-rb").textContent = `${S.rollbacks} / 3`;
+  $("m-time").textContent = `${Math.round((Date.now() - S.started) / 1000)}초`;
+}
+
+const md = (text) => marked.parse(text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+
+function summarize(name, res) {
+  if (res.error) return `실패: ${res.error}`;
+  if (name === "fetch_patch_notes") return `${res.title} (${res.date}), 본문 ${res.text.length.toLocaleString()}자, 요약 이미지 ${res.summary_image_url ? "있음" : "없음"}`;
+  if (name === "load_ddragon") return `챔피언 ${res.champions}, 아이템 ${res.items}, 룬 ${res.runes}`;
+  if (name === "read_official_summary") return `공식 판정 ${res.status}` + (res.unmatched && res.unmatched.length ? `, 이름 불일치 ${res.unmatched.length}` : "");
+  if (name === "submit_selection") return res.passed ? `판정 통과: 항목 ${res.entries.length}개` : `분류 문제 ${res.problems.length}개 → 되돌림`;
+  if (name === "submit_draft") {
+    if (res.failures && res.failures.length) return `수치 대조 실패 ${res.failures.length}개 → 되돌림`;
+    if (res.review && res.review.issues && res.review.issues.length && !res.passed) return `검토 지적 ${res.review.issues.length}개 → 되돌림`;
+    return "수치 대조·내용 검토 통과";
+  }
+  return "완료";
+}
+
+// 모델에게는 화면용 긴 본문을 줄이지 않고 그대로 준다. 화면 로그에만 줄여서 보인다.
+function forLog(name, res) {
+  if (name === "fetch_patch_notes" && res.text) return {...res, text: res.text.slice(0, 1500) + " …(생략)"};
+  return res;
+}
+
+// ---------- 루프 ----------
+async function loop() {
+  for (;;) {
+    if (S.calls >= MAX_TURNS) return stop(`모델 호출 상한(${MAX_TURNS}회)에 닿아 멈췄습니다.`);
+    if (Date.now() - S.started > MAX_MS) return stop("시간 상한(15분)에 닿아 멈췄습니다.");
+    step(S.calls === 0 ? "A" : "D", "doing");
+    const r = await post("/api/model", {contents: S.contents});
+    S.calls += 1; S.tokens += r.tokens || 0; meters();
+    S.contents.push(r.content);  // 모델 응답은 손대지 않고 그대로 이어 붙인다(사고 서명 유지)
+    const parts = r.content.parts || [];
+    const plan = parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("").trim();
+    if (plan) log("plan", `계획: ${plan.slice(0, 300)}`);
+    const calls = parts.filter((p) => p.functionCall).map((p) => p.functionCall);
+    if (!calls.length) return stop(`모델이 도구를 부르지 않고 멈췄습니다(${r.finish}).`);
+    const responses = [];
+    for (const c of calls) {
+      const s = STEP_OF[c.name] || "D";
+      step(s, "doing");
+      log("tool", `도구 호출: ${c.name}`, c.name.startsWith("submit") ? c.args : c.args);
+      if (c.name === "request_approval") {
+        await post("/api/tool", {name: c.name, args: c.args});
+        return showApproval(c.args.note);
+      }
+      const out = await post("/api/tool", {name: c.name, args: c.args});
+      if (out.run_id) S.runId = out.run_id;
+      const res = out.result;
+      const bad = res.error || res.passed === false || res.ok === false;
+      if (res.passed === false) { S.rollbacks += 1; meters(); }
+      if (c.name === "submit_draft" && !bad) { step("E", "done"); step("F", "done"); }
+      step(s, bad ? "fail" : "done");
+      log(bad ? "bad" : "ok", `결과: ${summarize(c.name, res)}`, forLog(c.name, res));
+      if (res.stop && c.name === "fetch_patch_notes") return stop(`중단: ${res.error}`);
+      if (res.stop) { log("bad", "되돌림 상한(3회)에 닿았습니다. 남은 문제를 승인 화면에 띄웁니다."); return showApproval("되돌림 상한"); }
+      responses.push({functionResponse: {name: c.name, response: res}});
+    }
+    S.contents.push({role: "user", parts: responses});
+  }
+}
+
+function stop(msg) {
+  log("bad", msg);
+  finish();
+}
+
+function finish() {
+  clearInterval(S.timer);
+  meters();
+  $("go").disabled = false;
+}
+
+// ---------- 사람 개입 ----------
+async function showApproval(note) {
+  step("H", "doing");
+  log("human", `승인 대기: ${note || ""}`);
+  const r = await fetch(`${API}/api/file/${S.runId}/approval_sheet.md`);
+  $("sheet").innerHTML = r.ok ? md(await r.text()) : "<p>승인 화면 파일이 없습니다(원고 대조 전 단계에서 멈춤).</p>";
+  $("approval").hidden = false;
+  $("approval").scrollIntoView();
+  clearInterval(S.timer);
+}
+
+async function approve() {
+  busy(true);
+  try {
+    log("human", "사람이 [승인]을 눌렀습니다. 카드를 만듭니다.");
+    step("H", "done"); step("G", "doing");
+    const r = await post("/api/approve", {accept_issues: $("accept-issues").checked});
+    if (!r.ok && !r.files) throw new Error(r.error || r.output);
+    step("G", r.ok ? "done" : "fail");
+    log(r.ok ? "ok" : "bad", `빌드: ${r.ok ? "완료" : "일부 실패"}`, r.output);
+    $("approval").hidden = true;
+    showResult(r);
+  } catch (e) { log("bad", `승인 실패: ${e.message}`); }
+  busy(false);
+  finish();
+}
+
+function showResult(r) {
+  const base = `${API}/api/file/${S.runId}`;
+  const pngs = r.files.filter((f) => f.endsWith(".png"));
+  $("result-msg").textContent = `카드 ${r.files.filter((f) => f.endsWith(".html")).length}장, PNG ${pngs.length}장`;
+  $("pngs").replaceChildren(...pngs.map((f) => {
+    const a = document.createElement("a"); a.href = `${base}/07_build/${f}`; a.target = "_blank";
+    const img = document.createElement("img"); img.src = a.href; img.alt = f; img.loading = "lazy";
+    a.append(img); return a;
+  }));
+  $("open-index").href = `${base}/07_build/index.html`;
+  $("open-log").href = `${base}/run_log.md`;
+  $("result").hidden = false;
+  $("result").scrollIntoView();
+}
+
+async function rewrite() {
+  const reason = prompt("무엇이 틀렸나요? (원고 전체를 다시 씁니다)") || "전체적으로 틀림";
+  busy(true);
+  await post("/api/rewrite", {reason});
+  log("human", `사람이 [다시 쓰기]를 요청: ${reason}`);
+  $("approval").hidden = true;
+  S.rollbacks = 0; S.timer = setInterval(meters, 1000);
+  S.contents.push({role: "user", parts: [{text: `사람이 원고 다시 쓰기를 요청했다. 이유: ${reason}\n원고를 처음부터 다시 써서 submit_draft 하고, 통과하면 request_approval 해.`}]});
+  busy(false);
+  loop().catch((e) => stop(`오류: ${e.message}`));
+}
+
+async function openEdit() {
+  const r = await fetch(`${API}/api/file/${S.runId}/05_draft.json`);
+  $("draft-text").value = r.ok ? await r.text() : "";
+  $("edit-box").hidden = false;
+}
+
+async function saveEdit() {
+  let draft;
+  try { draft = JSON.parse($("draft-text").value); } catch (e) { return alert(`JSON 형식 오류: ${e.message}`); }
+  busy(true);
+  log("human", "사람이 원고를 직접 고쳤습니다. 다시 대조합니다.");
+  const r = await post("/api/edit", {draft});
+  log(r.passed ? "ok" : "bad", `직접 고친 원고 대조: ${r.passed ? "통과" : `실패 ${r.failures.length}개`}`, r);
+  $("edit-box").hidden = true;
+  busy(false);
+  showApproval("직접 고친 뒤 다시 확인");
+}
+
+function busy(on) {
+  for (const id of ["btn-approve", "btn-rewrite", "btn-edit", "btn-save"]) $(id).disabled = on;
+}
+
+$("start").addEventListener("submit", (e) => {
+  e.preventDefault();
+  S = newState($("url").value.trim());
+  $("log").replaceChildren();
+  document.querySelectorAll("#steps li").forEach((li) => { li.className = ""; });
+  $("status").hidden = false; $("approval").hidden = true; $("result").hidden = true;
+  $("go").disabled = true;
+  S.timer = setInterval(meters, 1000);
+  log("plan", `시작: ${S.url} (서버가 잠들어 있으면 첫 응답까지 1분쯤 걸립니다)`);
+  loop().catch((err) => stop(`오류: ${err.message}`));
+});
+$("btn-approve").onclick = approve;
+$("btn-rewrite").onclick = rewrite;
+$("btn-edit").onclick = openEdit;
+$("btn-save").onclick = saveEdit;
+
+document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", async () => {
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
+  $("tab-run").hidden = b.dataset.tab !== "run";
+  $("tab-records").hidden = b.dataset.tab !== "records";
+  if (b.dataset.tab === "records") {
+    const docs = await Promise.all(["experiments.md", "failures.md"].map((f) =>
+      fetch(`docs/${f}`).then((r) => (r.ok ? r.text() : `# ${f}\n아직 없음`))));
+    $("records").innerHTML = docs.map(md).join("<hr>");
+  }
+}));

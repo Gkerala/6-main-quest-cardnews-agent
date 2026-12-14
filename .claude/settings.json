@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__claude-artifacts__publish_version",
+      "mcp__claude-artifacts__publish_files",
+      "mcp__claude-artifacts__edit_version",
+      "mcp__claude_ai_Gmail__send_message",
+      "mcp__claude_ai_Gmail__forward",
+      "mcp__claude_ai_Gmail__reply"
+    ]
+  }
+}

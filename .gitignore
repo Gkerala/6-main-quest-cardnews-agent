@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+_workspace/
+__pycache__/
+
+# 실행 결과(패치 노트 원문 전체 포함): 올리지 않는다. 제출용 예시는 examples/
+runs/
+
+# Actions가 docs/를 복사해 넣음(로컬 시험용 복사본)
+web/docs/

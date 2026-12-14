@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#0a1428;color:#f0e6d2;
+ font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.card{position:relative;overflow:hidden;width:1080px;height:1350px;padding:72px 64px;display:flex;flex-direction:column;gap:28px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.3),#0a1428 70%)}
+.card>*:not(.bg){position:relative}
+.kicker{font-size:calc(26px*var(--k,1));letter-spacing:4px;color:#c89b3c}
+h1{font-size:calc(76px*var(--k,1));line-height:1.2;color:#f0e6d2}
+h2{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c89b3c;padding-bottom:18px}
+.lead{font-size:calc(32px*var(--k,1));line-height:1.6;color:#cdd6e0}
+.item{display:flex;flex-direction:column;gap:10px}
+.name{display:flex;align-items:center;gap:16px;font-size:calc(36px*var(--k,1));font-weight:700}
+.name img{width:64px;height:64px;border:2px solid #c89b3c}
+.badge{font-size:calc(24px*var(--k,1));padding:4px 14px;white-space:nowrap;border-radius:6px;color:#fff;font-weight:700}
+.desc{font-size:calc(24px*var(--k,1));line-height:1.5;color:#cdd6e0}
+.quote{font-size:calc(22px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:3px solid #785a28;padding-left:14px}
+.num{font-size:calc(23px*var(--k,1));line-height:1.45;font-variant-numeric:tabular-nums;background:rgba(1,10,19,.7);
+ border:1px solid #1e2d3d;padding:10px 14px;border-radius:6px}
+.num b{color:#c89b3c}
+.sgroup{border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;background:rgba(1,10,19,.55)}
+.sgroup h3{font-size:calc(30px*var(--k,1));color:#c89b3c;margin-bottom:4px}
+.vrow{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid #1e2d3d}
+.vrow:first-of-type{border-top:0}
+.shead{flex:0 0 calc(118px*var(--k,1));display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ border-left:4px solid;padding-left:10px}
+.scount{font-size:calc(22px*var(--k,1));color:#a09b8c}
+.tiles{flex:1;display:flex;flex-wrap:wrap;gap:12px 8px}
+.tile{width:calc(100px*var(--k,1));display:flex;flex-direction:column;align-items:center;gap:6px;
+ font-size:calc(17px*var(--k,1));line-height:1.25;text-align:center;color:#cdd6e0;word-break:keep-all}
+.tile img,.noicon{width:calc(76px*var(--k,1));height:calc(76px*var(--k,1));border:3px solid;border-radius:4px}
+.noicon{display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k,1));background:#1e2d3d}
+.foot{margin-top:auto;font-size:calc(20px*var(--k,1));color:#5b6b7d}
+</style></head><body><div class="card"><div class="bg" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Briar_0.jpg')"></div><h2>하향된 챔피언 (계속)</h2><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Briar.png">브라이어 <span class="badge" style="background:#e0464e">하향</span></div><p class="desc">Q 추가 공격력 계수와 E 피해량이 줄었다</p><p class="quote">“이번 패치에서는 적에게 피해를 입히는 몇 가지 요소를 겨냥해 브라이어를 하향했습니다.”</p><div class="num"><b>Q - 짜릿한 돌격</b> 피해량: 60/85/110/135/160 (+추가 공격력의 80%) (+주문력의 60%) ⇒ 60/85/110/135/160 (+추가 공격력의 60%) (+주문력의 60%)</div><div class="num"><b>E - 오싹한 비명</b> 지형 충돌 피해량: 140/215/290/365/440 (+추가 공격력의 240%) (+주문력의 240%) ⇒ 120/185/250/315/380 (+추가 공격력의 200%) (+주문력의 240%)</div><div class="num"><b>E - 오싹한 비명</b> 최대 피해량: 220/330/440/550/660 (+추가 공격력의 340%) (+주문력의 340%) ⇒ 200/300/400/500/600 (+추가 공격력의 300%) (+주문력의 340%)</div></div><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ekko.png">에코 <span class="badge" style="background:#e0464e">하향</span></div><p class="desc">레벨당 마나 증가량과 기본 체력 재생이 줄었다</p><p class="quote">“에코의 플레이스타일에는 거의 영향을 주지 않는 선에서 위력이 조금 낮아지도록 능력치를 소폭 하향했습니다.”</p><div class="num"><b>기본 능력치</b> 마나 증가량: 레벨당 70 ⇒ 레벨당 60</div><div class="num"><b>기본 능력치</b> 5초당 체력 재생: 9 + 레벨당 0.9 ⇒ 8 + 레벨당 0.9</div></div><div class="foot">LoL 26.24 패치 · 7</div></div><script>(()=>{const c=document.querySelector('.card'),r=document.documentElement;let k=0.74;r.style.setProperty('--k',k);const over=()=>c.scrollHeight>c.clientHeight+1;while(over()&&k>0.7){k=Math.round((k-0.02)*100)/100;r.style.setProperty('--k',k)}document.body.dataset.fit=over()?'overflow':'ok';document.body.dataset.k=k})()</script></body></html>

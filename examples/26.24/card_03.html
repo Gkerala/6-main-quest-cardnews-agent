@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#0a1428;color:#f0e6d2;
+ font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.card{position:relative;overflow:hidden;width:1080px;height:1350px;padding:72px 64px;display:flex;flex-direction:column;gap:28px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,40,.3),#0a1428 70%)}
+.card>*:not(.bg){position:relative}
+.kicker{font-size:calc(26px*var(--k,1));letter-spacing:4px;color:#c89b3c}
+h1{font-size:calc(76px*var(--k,1));line-height:1.2;color:#f0e6d2}
+h2{font-size:calc(52px*var(--k,1));line-height:1.25;border-bottom:2px solid #c89b3c;padding-bottom:18px}
+.lead{font-size:calc(32px*var(--k,1));line-height:1.6;color:#cdd6e0}
+.item{display:flex;flex-direction:column;gap:10px}
+.name{display:flex;align-items:center;gap:16px;font-size:calc(36px*var(--k,1));font-weight:700}
+.name img{width:64px;height:64px;border:2px solid #c89b3c}
+.badge{font-size:calc(24px*var(--k,1));padding:4px 14px;white-space:nowrap;border-radius:6px;color:#fff;font-weight:700}
+.desc{font-size:calc(24px*var(--k,1));line-height:1.5;color:#cdd6e0}
+.quote{font-size:calc(22px*var(--k,1));line-height:1.5;color:#a09b8c;border-left:3px solid #785a28;padding-left:14px}
+.num{font-size:calc(23px*var(--k,1));line-height:1.45;font-variant-numeric:tabular-nums;background:rgba(1,10,19,.7);
+ border:1px solid #1e2d3d;padding:10px 14px;border-radius:6px}
+.num b{color:#c89b3c}
+.sgroup{border:1px solid #1e2d3d;border-radius:10px;padding:18px 22px;background:rgba(1,10,19,.55)}
+.sgroup h3{font-size:calc(30px*var(--k,1));color:#c89b3c;margin-bottom:4px}
+.vrow{display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-top:1px solid #1e2d3d}
+.vrow:first-of-type{border-top:0}
+.shead{flex:0 0 calc(118px*var(--k,1));display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ border-left:4px solid;padding-left:10px}
+.scount{font-size:calc(22px*var(--k,1));color:#a09b8c}
+.tiles{flex:1;display:flex;flex-wrap:wrap;gap:12px 8px}
+.tile{width:calc(100px*var(--k,1));display:flex;flex-direction:column;align-items:center;gap:6px;
+ font-size:calc(17px*var(--k,1));line-height:1.25;text-align:center;color:#cdd6e0;word-break:keep-all}
+.tile img,.noicon{width:calc(76px*var(--k,1));height:calc(76px*var(--k,1));border:3px solid;border-radius:4px}
+.noicon{display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k,1));background:#1e2d3d}
+.foot{margin-top:auto;font-size:calc(20px*var(--k,1));color:#5b6b7d}
+</style></head><body><div class="card"><div class="bg" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Akshan_0.jpg')"></div><h2>상향된 챔피언</h2><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akshan.png">아크샨 <span class="badge" style="background:#2fb36d">상향</span></div><p class="desc">E 피해량과 적중 시 효과 적용 비율이 늘었고, R 탄환에도 적중 시 효과가 적용된다</p><p class="quote">“해당 아이템과의 시너지를 상향해 치명타 빌드와 적중 시 효과 빌드 간의 밸런스를 맞추고자 합니다.”</p><div class="num"><b>E - 영웅의 비상</b> 피해량: 8/16/24/32/40 (+공격력의 25%) x (1+추가 공격 속도 100%당 0.3) ⇒ 12/21/30/39/48 (+공격력의 25%) x (1+추가 공격 속도 100%당 0.3)</div><div class="num"><b>E - 영웅의 비상</b> 적중 시 및 공격 시 효과: 피해량의 25% ⇒ 피해량의 30%</div><div class="num"><b>E - 영웅의 비상</b> 버그 수정: 이제 루난의 허리케인에 피해 감소 효과가 적용됩니다.</div><div class="num"><b>R - 인과응보</b> 신규 탄환: 적중 시 및 공격 시 효과를 피해량의 30%로 적용합니다. (탄환 5/6/7발)</div></div><div class="item"><div class="name"><img src="https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ivern.png">아이번 <span class="badge" style="background:#2fb36d">상향</span></div><p class="desc">Q·W 주문력 계수와 W 피해량이 늘었고, E 보호막은 기본 흡수량이 줄고 주문력 계수가 늘었다</p><p class="quote">“아이템 빌드의 다양성을 위해 아이번의 주문력 계수를 상향했으며, 주문력 기반 빌드가 지나치게 큰 위력을 발휘하지 않으면서도 충분히 실효성을 가지도록 기본 능력치를 조정했습니다.”</p><div class="num"><b>Q - 덩굴뿌리</b> 주문력 계수: 70% ⇒ 80%</div><div class="num"><b>W - 수풀 가꾸기</b> 아이번이 입히는 적중 시 피해량: 20/27.5/35/42.5/50 + 주문력의 20% ⇒ 20/30/40/50/60 + 주문력의 30%</div><div class="num"><b>E - 보호의 씨앗</b> 보호막 흡수량: 75/115/155/195/235 + 주문력의 50% ⇒ 75/110/145/180/215 + 주문력의 60%</div></div><div class="foot">LoL 26.24 패치 · 3</div></div><script>(()=>{const c=document.querySelector('.card'),r=document.documentElement;let k=0.74;r.style.setProperty('--k',k);const over=()=>c.scrollHeight>c.clientHeight+1;while(over()&&k>0.7){k=Math.round((k-0.02)*100)/100;r.style.setProperty('--k',k)}document.body.dataset.fit=over()?'overflow':'ok';document.body.dataset.k=k})()</script></body></html>

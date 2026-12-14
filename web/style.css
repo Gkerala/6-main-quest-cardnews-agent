@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#0a1428;color:#e8e2d4;line-height:1.6}
+header,main,footer{max-width:1080px;margin:0 auto;padding:20px}
+h1{margin:0;color:#c89b3c}
+.sub{color:#a9b4c2;margin:4px 0 12px}
+nav{display:flex;gap:8px}
+button{background:#c89b3c;color:#0a1428;border:0;border-radius:6px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:15px}
+button:disabled{opacity:.5;cursor:wait}
+button.ghost,.tab{background:transparent;color:#e8e2d4;border:1px solid #c89b3c}
+.tab.on{background:#c89b3c;color:#0a1428}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+input[type=url]{flex:1;min-width:280px;padding:10px;border-radius:6px;border:1px solid #40506a;background:#101d36;color:#e8e2d4;font-size:15px}
+label{font-weight:700}
+.chk{display:block;margin:10px 0;font-weight:400}
+#steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:16px 0}
+#steps li{padding:4px 10px;border-radius:14px;background:#1b2a47;color:#8592a6;font-size:14px}
+#steps li.doing{background:#c89b3c;color:#0a1428}
+#steps li.done{background:#2fb36d;color:#05210f}
+#steps li.fail{background:#e0464e;color:#fff}
+.meters{display:flex;gap:24px;margin:0}
+.meters div{display:flex;gap:6px}
+.meters dt{color:#8592a6}
+.meters dd{margin:0;font-weight:700}
+#log{padding-left:22px;font-size:14px}
+#log li{margin:6px 0;border-left:3px solid #40506a;padding-left:8px;list-style-position:outside}
+#log li.plan{border-color:#c89b3c}
+#log li.tool{border-color:#3b82f6}
+#log li.ok{border-color:#2fb36d}
+#log li.bad{border-color:#e0464e}
+#log li.human{border-color:#a855f7}
+#log details{color:#a9b4c2}
+#log pre,.md pre{white-space:pre-wrap;word-break:break-all;background:#101d36;padding:8px;border-radius:6px;max-height:260px;overflow:auto;font-size:12px}
+.md table{border-collapse:collapse;margin:8px 0;font-size:14px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #40506a;padding:4px 8px;vertical-align:top}
+.md th{background:#1b2a47}
+#approval,#result{border:2px solid #c89b3c;border-radius:10px;padding:16px;margin:20px 0}
+.hint{color:#a9b4c2}
+textarea{width:100%;height:420px;background:#101d36;color:#e8e2d4;border:1px solid #40506a;border-radius:6px;font-family:Consolas,monospace;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.grid img{width:100%;border-radius:6px;display:block}
+a{color:#c89b3c}
+footer{color:#6f7d92;font-size:12px}
