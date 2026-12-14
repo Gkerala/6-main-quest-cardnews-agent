@@ -186,8 +186,8 @@ def t_official(run, args):
         t = time.time()
         resp = gemini({"contents": [{"role": "user", "parts": [
             {"inlineData": {"mimeType": "image/png", "data": base64.b64encode(png.read_bytes()).decode()}},
-            {"text": "롤 패치 요약 이미지다. 구역(하향/상향/체계/신규)별 아이콘 아래 이름을 이미지 글자 그대로 옮겨 "
-                     '{"regions": {"하향": [...], "상향": [...], "체계": [...], "신규": [...]}} JSON 하나로만 답해. '
+            {"text": "롤 패치 요약 이미지다. 구역(하향/상향/조정/체계/신규)별 아이콘 아래 이름을 이미지 글자 그대로 옮겨 "
+                     '{"regions": {"하향": [...], "상향": [...], "조정": [...], "체계": [...], "신규": [...]}} JSON 하나로만 답해. '
                      "영어 이미지면 구역은 한국어로 바꾸고 이름은 영어 그대로. 읽을 수 없는 이름은 빼."}]}]})
         raw = parse_json_text(text_of(resp)) or {}
         (run / "01_official_raw.json").write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
