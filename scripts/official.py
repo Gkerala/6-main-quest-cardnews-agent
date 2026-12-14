@@ -23,10 +23,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import load, norm, save, setup_stdout  # noqa: E402
 from fetch_patch import _ssl_context  # noqa: E402
 
-REGIONS = ("하향", "상향", "체계", "신규")
+REGIONS = ("하향", "상향", "조정", "체계", "신규")  # 조정: 26.21·26.22 이미지에 있음
 # 영어 이미지(26.23)의 구역 제목 → 한국어 구역
-REGION_ALIASES = {"NERFS": "하향", "BUFFS": "상향", "SYSTEMS": "체계", "SYSTEM": "체계", "NEW": "신규"}
-JUDGING = ("하향", "상향")  # 이 구역 이름이 안 맞으면 status 가 ok 가 아니다
+REGION_ALIASES = {"NERFS": "하향", "BUFFS": "상향", "SYSTEMS": "체계", "SYSTEM": "체계", "NEW": "신규", "ADJUSTMENTS": "조정", "ADJUSTED": "조정", "ADJUST": "조정"}
+JUDGING = ("하향", "상향", "조정")  # 이 구역 이름이 안 맞으면 status 가 ok 가 아니다
 IMAGE_HOST = "cmsassets.rgpub.io"
 MAX_BYTES = 10 * 1024 * 1024
 

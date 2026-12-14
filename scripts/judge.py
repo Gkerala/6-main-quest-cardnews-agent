@@ -19,9 +19,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import load, norm, save, setup_stdout, source_lines, strip_marker  # noqa: E402
 
 # 능력치별 방향 규칙표 「(AI 제안, 검토 필요)」 — PRD 표 그대로. 바꿀 때는 PRD도 같이 고친다.
-LOWER_IS_BUFF = ("재사용 대기시간", "소모", "시전 시간", "가격")
-HIGHER_IS_BUFF = ("피해량", "계수", "방어력", "마법 저항력", "체력", "재생", "지속시간", "사거리", "공격 속도",
-                  "마나", "보호막")  # 마나 = 최대 마나(총량). '마나 소모'는 LOWER의 '소모'로 간다(PRD 2026-12-14)
+LOWER_IS_BUFF = ("재사용 대기시간", "소모", "시전 시간", "가격", "충전 시간")
+# 롤의 능력치 옵션 전체(사용자 결정, 2026-12-14). 키는 이름 안의 부분 문자열로 찾는다:
+# '공격력'은 추가·성장 공격력, '관통력'은 물리·마법·방어구 관통력, '재생'은 체력·마나 재생, '피해량'은 치명타 피해량도 잡는다.
+HIGHER_IS_BUFF = ("공격력", "주문력", "공격 속도", "체력", "마나", "방어력", "마법 저항력", "이동 속도", "사거리",
+                  "치명타 확률", "피해량", "생명력 흡수", "흡혈", "관통력", "강인함", "재생", "스킬 가속", "계수",
+                  "보호막", "회복량", "지속시간", "둔화", "투사체 속도", "범위", "반경")
 # ponytail: 이름에 이런 말이 붙으면 방향이 뒤집힐 수 있어(예: 받는 피해량 감소) 규칙표 판정을 하지 않는다.
 REVERSERS = ("감소", "받는")
 ARROW = "⇒"
@@ -32,9 +35,12 @@ CHANGE_TYPES = {"신규": ("신규", "새로운", "새로", "추가"), "제거":
 SYSTEM_ZONE = "체계"  # 공식 '체계' 구역: 판정은 '체계', 개발자 설명·규칙표 방향은 보조 표시(사용자 선택 A, 2026-12-14)
 VERDICTS = ("상향", "하향", "조정", SYSTEM_ZONE, *CHANGE_TYPES)
 NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+# 'N당' 표현(예: 추가 공격 속도 5%당 1%)은 N이 작을수록 강하다 → 역수로 바꿔 비교(26.21 신 짜오 오판정)
+PER_RE = re.compile(r"(\d+(?:\.\d+)?)%?\s*당")
 
 
 def numbers(s):
+    s = PER_RE.sub(lambda m: f"{1000 / float(m.group(1)):.4f}", s)
     return [float(n.replace(",", "")) for n in NUM_RE.findall(s)]
 
 
@@ -45,7 +51,7 @@ def line_direction(line):
     label, _, change = line.partition(":")
     before, _, after = change.partition(ARROW)
     lower = [k for k in LOWER_IS_BUFF if k in label]
-    higher = [k for k in HIGHER_IS_BUFF if k in label and not (k == "마나" and lower)]
+    higher = [] if "소모" in lower else [k for k in HIGHER_IS_BUFF if k in label]  # 마나·체력 소모 → 소모 쪽
     if bool(lower) == bool(higher) or any(r in label for r in REVERSERS):
         return "규칙표 없음", None
     b, a = numbers(before), numbers(after)
@@ -68,7 +74,7 @@ def line_direction(line):
 
 
 OPPOSITE = {"상향": "하향", "하향": "상향"}
-OFFICIAL_VERDICT = ("하향", "상향", "신규")  # 판정에 쓰는 공식 구역
+OFFICIAL_VERDICT = ("하향", "상향", "조정", "신규")  # 판정에 쓰는 공식 구역
 
 
 def partial_adjust(verdict, lines):

@@ -53,7 +53,7 @@ function meters() {
   $("m-time").textContent = `${Math.round((Date.now() - S.started) / 1000)}초`;
 }
 
-const md = (text) => marked.parse(text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+const md = (text) => marked.parse(text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/~/g, "\\~"));  // 13~30의 ~가 취소선이 되지 않게
 
 function summarize(name, res) {
   if (res.error) return `실패: ${res.error}`;

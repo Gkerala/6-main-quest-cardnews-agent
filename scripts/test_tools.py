@@ -34,18 +34,24 @@ def test_line_direction():
     assert judge.line_direction("재사용 대기시간: 120초 ⇒ 120/100/80초")[0] == "상향"
     assert judge.line_direction("방어력: 43 ⇒ 38")[0] == "하향"
     assert judge.line_direction("받는 피해량 감소: 10% ⇒ 15%")[0] == "규칙표 없음"
-    assert judge.line_direction("스킬 가속: 15 ⇒ 20")[0] == "규칙표 없음"
+    assert judge.line_direction("스킬 가속: 15 ⇒ 20")[0] == "상향"
     assert judge.line_direction("버그 수정: 고쳤습니다.")[0] == "표시 없음"
     assert judge.line_direction("마나 소모량: 120 ⇒ 100")[0] == "상향"
-    assert judge.line_direction("기본 공격 투사체 속도: 1,300 ⇒ 1,600")[0] == "규칙표 없음"
+    assert judge.line_direction("기본 공격 투사체 속도: 1,300 ⇒ 1,600")[0] == "상향"
     assert judge.line_direction("마나: 300 ⇒ 280")[0] == "하향"  # 최대 마나
     assert judge.line_direction("마나: 480 + 레벨당 23.5 ⇒ 420 + 레벨당 40")[0] == "조정"  # 레벨 구간별로 엇갈림
     assert judge.line_direction("보호막 흡수량: 75/115 ⇒ 75/130")[0] == "상향"
+    assert judge.line_direction("체력 소모: 10% ⇒ 8%")[0] == "상향"  # 체력 소모 → 소모 쪽
+    assert judge.line_direction("성장 공격력: 3 ⇒ 3.5")[0] == "상향"
+    assert judge.line_direction("둔화율: 30% ⇒ 25%")[0] == "하향"
+    assert judge.line_direction("충전 시간: 1.5초 ⇒ 1.25초")[0] == "상향"
+    assert judge.line_direction("이동 속도 감소: 20% ⇒ 30%")[0] == "규칙표 없음"
+    assert judge.line_direction("추가 공격 속도: 추가 공격 속도 5%당 1% ⇒ 4%당 1%")[0] == "상향"  # 26.21 신 짜오
 
 
 def test_judge_entry():
     down = {"line": "피해량: 1 ⇒ 0.5"}
-    unknown = {"line": "스킬 가속: 15 ⇒ 20"}
+    unknown = {"line": "기절 시간: 1초 ⇒ 1.25초"}  # 규칙표에 없는 능력치
     assert judge.judge_entry({"dev_direction": "하향", "changes": [down]})[0] == "하향"
     assert judge.judge_entry({"dev_direction": "상향", "changes": [down]})[0] == "확인 필요"
     assert judge.judge_entry({"dev_direction": "상향", "changes": [unknown]})[0] == "상향"
@@ -72,6 +78,8 @@ def test_official_and_partial():
     assert official.lookup("K’SANTE", dd)["name"] == "크산테"  # 영어 이미지(26.23)
     assert official.lookup("MASTER YI", dd)["name"] == "마스터 이"
     assert official.closest("케넌", list(dd["champions"])) == "케넨"  # 오독 힌트
+    assert "조정" in official.REGIONS and "조정" in judge.OFFICIAL_VERDICT
+    assert judge.judge_entry({"changes": [{"line": "피해량: 1 ⇒ 2"}]}, "조정")[0] == "조정"
     assert official.closest("산타 요릭", list(dd["champions"])) is None
 
 
@@ -139,9 +147,9 @@ def judged(run):
 
 def good_draft():
     return {"cards": [
-        {"type": "cover", "headline": "26.24 패치 랭크 변경점", "body": "카이사 하향, 건틀릿은 확인 필요"},
+        {"type": "cover", "headline": "26.24 패치 랭크 변경점", "body": "카이사 하향, 건틀릿 상향"},
         {"type": "summary", "items": [{"id": "kaisa", "verdict": "하향"}, {"id": "urgot", "verdict": "조정"},
-                                      {"id": "gauntlet", "verdict": "확인 필요"}]},
+                                      {"id": "gauntlet", "verdict": "상향"}]},
         {"type": "changes", "headline": "바뀐 챔피언", "items": [
             {"id": "kaisa", "name": "카이사", "verdict": "하향", "evidence": "카이사를 소폭 하향했습니다.",
              "numbers": [{"label": "Q - 이케시아 폭우", "line": "피해량: 40/55 (+주문력의 20%) ⇒ 35/50 (+주문력의 15%)"}]},
@@ -149,14 +157,14 @@ def good_draft():
                 {"label": "R - 초동역학 위치전환기", "line": "재사용 대기시간: 120초 ⇒ 120/100/80초"},
                 {"label": "R - 초동역학 위치전환기", "line": "보호막 흡수량: 80 ⇒ 60 + 최대 마나의 8%"}]}]},
         {"type": "changes", "headline": "아이템", "items": [
-            {"id": "gauntlet", "name": "얼어붙은 건틀릿", "verdict": "확인 필요",
+            {"id": "gauntlet", "name": "얼어붙은 건틀릿", "verdict": "상향",
              "numbers": [{"label": "", "line": "스킬 가속: 15 ⇒ 20"}]}]},
     ]}
 
 
 def test_check_draft(run):
     j, rows, src = judged(run)
-    assert [e["verdict"] for e in j["entries"][:3]] == ["하향", "조정", "확인 필요"]  # 우르곳: 대기시간 상향 + 보호막 하향
+    assert [e["verdict"] for e in j["entries"][:3]] == ["하향", "조정", "상향"]  # 우르곳: 대기시간 상향 + 보호막 하향, 건틀릿: 스킬 가속(규칙표)
     fail, _ = check_draft.check(good_draft(), j, rows, src, "26.24")
     assert fail == [], fail
 
