@@ -93,5 +93,27 @@
       "card_10.png",
       "card_11.png"
     ]
+  },
+  "26.24": {
+    "version": "26.24",
+    "url": "https://www.leagueoflegends.com/ko-kr/news/game-updates/league-of-legends-patch-26-24-notes/",
+    "title": "리그 오브 레전드 26.24 패치 노트",
+    "source_sha256": "ec9cb4734d3a0c715bfc0b01983efae663812548b595a7a3c9361a959c674831",
+    "approved_at": "2026-12-14T16:24:38",
+    "source": "harness",
+    "cards": [
+      "card_01.png",
+      "card_02.png",
+      "card_03.png",
+      "card_04.png",
+      "card_05.png",
+      "card_06.png",
+      "card_07.png",
+      "card_08.png",
+      "card_09.png",
+      "card_10.png",
+      "card_11.png",
+      "card_12.png"
+    ]
   }
 }
