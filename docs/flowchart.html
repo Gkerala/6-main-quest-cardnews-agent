@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드뉴스 에이전트 흐름도</title>
+<meta name="claude:search" content="롤 패치 노트 카드뉴스 에이전트의 작동 흐름을 한 장으로 보여 주는 플로우차트입니다. 주소 입력부터 저장본 확인, 수집, 공식 판정, 분류, 원고, 수치 대조, 검토, 사람 승인, 빌드까지 단계와 되돌림 고리를 코드·모델·사람 색으로 구분해 그렸습니다. 짙은 남색 바탕에 금색과 청록색을 쓴 게임 풍 다이어그램입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#010a13;--deep:#0a1428;--panel:#091428;--line:#1e2d3d;--ink:#f0e6d2;--dim:#a09b8c;--gold:#c8aa6e;--goldhi:#f0e6d2;--cyan:#0ac8b9;--red:#e84057}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+header{background:radial-gradient(120% 140% at 50% -40%,#123a5a 0%,var(--deep) 55%,var(--bg) 100%);border-bottom:1px solid #463714}
+header .in,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;margin:0 0 10px;font-weight:900;color:var(--goldhi)}
+header p{margin:0;color:var(--dim);max-width:62ch;font-size:17px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}aside{position:sticky;top:24px}}
+figure{margin:0;background:linear-gradient(180deg,var(--deep),#06101e);border:1px solid #463714;border-radius:6px;padding:clamp(12px,2vw,24px)}
+figure svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+figcaption{color:var(--dim);font-size:14px;margin-top:12px;text-align:center}
+aside{display:grid;gap:20px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+h2{font-size:19px;margin:0 0 14px;color:var(--goldhi)}
+.who{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.who li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.sw{height:28px;border-radius:4px;border:2px solid}
+.sw.c{border-color:var(--gold);background:#0a1428}
+.sw.m{border-color:var(--cyan);background:#0a1428}
+.sw.h{border-color:var(--gold);background:var(--gold)}
+.who b{display:block;font-size:15px}
+.who span{color:var(--dim);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fig{border-top:2px solid var(--gold);padding-top:10px}
+.fig strong{display:block;font-size:clamp(26px,3vw,34px);line-height:1.05;font-weight:900;color:var(--goldhi)}
+.fig.k strong{color:var(--cyan)}
+.fig span{font-size:14px;color:var(--dim)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--gold);border-radius:4px;color:var(--goldhi);text-decoration:none;font-weight:500}
+.links a:hover,.links a:focus-visible{background:#1e2328;outline:2px solid var(--cyan);outline-offset:2px}
+.note{font-size:14px;color:var(--dim);margin:12px 0 0}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <h1>주소 하나 넣으면, 사람이 승인한 원고만 카드가 된다</h1>
+  <p>롤 패치 카드뉴스 에이전트가 움직이는 순서입니다. 수치와 판정은 코드가 확인하고, 모델은 분류와 원고를 쓰고, 마지막 결정은 사람이 합니다.</p>
+</div></header>
+
+<div class="band">
+<main>
+<figure>
+<svg viewBox="0 0 720 1150" role="img" aria-label="패치 노트 주소를 넣으면 저장본을 먼저 확인하고, 없으면 수집, 공식 판정, 분류와 판정, 원고, 수치 대조, 내용 검토를 거쳐 사람 승인 뒤에만 카드를 빌드하고 저장본으로 남기는 흐름">
+<defs>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8aa6e"/></marker>
+  <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0ac8b9"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e84057"/></marker>
+  <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e6d2"/><stop offset="1" stop-color="#c8aa6e"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2236"/><stop offset="1" stop-color="#0a1428"/></linearGradient>
+</defs>
+
+<g font-family="Noto Sans KR, Malgun Gothic, sans-serif" text-anchor="middle">
+
+<!-- 줄기 화살표 -->
+<g stroke="#c8aa6e" stroke-width="2" fill="none" marker-end="url(#ag)">
+  <path d="M330 68V92"/>
+  <path d="M330 186V224"/>
+  <path d="M330 282V310"/>
+  <path d="M330 368V396"/>
+  <path d="M330 454V482"/>
+  <path d="M330 540V568"/>
+  <path d="M330 626V654"/>
+  <path d="M330 712V742"/>
+  <path d="M330 836V864"/>
+  <path d="M330 942V970"/>
+  <path d="M330 1028V1056"/>
+</g>
+
+<!-- 시작 -->
+<rect x="180" y="20" width="300" height="48" rx="24" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="50" fill="#f0e6d2" font-size="16" font-weight="700">공식 패치 노트 주소 입력</text>
+
+<!-- 저장본 확인 -->
+<path d="M330 94L480 140L330 186L180 140Z" fill="#0a1428" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="136" fill="#f0e6d2" font-size="14" font-weight="700">원문 지문이</text>
+<text x="330" y="155" fill="#f0e6d2" font-size="14" font-weight="700">저장본과 같나?</text>
+<path d="M480 140H556" stroke="#0ac8b9" stroke-width="2" fill="none" marker-end="url(#ac)"/>
+<text x="518" y="132" fill="#0ac8b9" font-size="12">예</text>
+<text x="344" y="210" fill="#a09b8c" font-size="12" text-anchor="start">아니오</text>
+<rect x="558" y="110" width="152" height="60" rx="6" fill="#06262a" stroke="#0ac8b9" stroke-width="2"/>
+<text x="634" y="136" fill="#f0e6d2" font-size="14" font-weight="700">저장본 바로 표시</text>
+<text x="634" y="156" fill="#0ac8b9" font-size="12">모델 호출 0회 · 약 1초</text>
+
+<!-- A 수집 -->
+<rect x="180" y="226" width="300" height="56" rx="6" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="250" fill="#f0e6d2" font-size="15" font-weight="700">A 수집</text>
+<text x="330" y="270" fill="#a09b8c" font-size="12">본문 · 버전 · 요약 이미지 주소</text>
+<path d="M180 254H128" stroke="#e84057" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="14" y="230" width="112" height="48" rx="6" fill="#2a0d14" stroke="#e84057" stroke-width="2"/>
+<text x="70" y="252" fill="#f0e6d2" font-size="13" font-weight="700">즉시 중단</text>
+<text x="70" y="269" fill="#e84057" font-size="11">공식 주소 아님 등</text>
+
+<!-- 공식 판정 -->
+<rect x="180" y="312" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="336" fill="#f0e6d2" font-size="15" font-weight="700">공식 판정 읽기</text>
+<text x="330" y="356" fill="#a09b8c" font-size="12">요약 이미지 → Data Dragon 이름 대조</text>
+
+<!-- B·C 분류·판정 -->
+<rect x="180" y="398" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="422" fill="#f0e6d2" font-size="15" font-weight="700">B·C 분류 → 판정</text>
+<text x="330" y="442" fill="#a09b8c" font-size="12">모델이 고르고, 코드가 상향·하향을 정함</text>
+<path d="M480 414H512V438H486" stroke="#e84057" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="518" y="430" fill="#e84057" font-size="11" text-anchor="start">문제 → 다시</text>
+
+<!-- D 원고 -->
+<rect x="180" y="484" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="508" fill="#f0e6d2" font-size="15" font-weight="700">D 원고</text>
+<text x="330" y="528" fill="#a09b8c" font-size="12">카드별 제목 · 설명 · 원문 수치 줄</text>
+
+<!-- E 수치 대조 -->
+<rect x="180" y="570" width="300" height="56" rx="6" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="594" fill="#f0e6d2" font-size="15" font-weight="700">E 수치 대조</text>
+<text x="330" y="614" fill="#a09b8c" font-size="12">수치가 원문과 한 글자도 다르지 않은지</text>
+
+<!-- F 내용 검토 -->
+<rect x="180" y="656" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="680" fill="#f0e6d2" font-size="15" font-weight="700">F 내용 검토</text>
+<text x="330" y="700" fill="#a09b8c" font-size="12">검토 에이전트: 과장 · 범위 밖 내용</text>
+
+<!-- 통과? -->
+<path d="M330 744L470 790L330 836L190 790Z" fill="#0a1428" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="795" fill="#f0e6d2" font-size="14" font-weight="700">대조 · 검토 통과?</text>
+<path d="M190 790H70V512H176" stroke="#e84057" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="128" y="730" fill="#e84057" font-size="13" font-weight="700">아니오</text>
+<text x="128" y="748" fill="#e84057" font-size="13" font-weight="700">되돌림 최대 3회</text>
+<text x="96" y="874" fill="#a09b8c" font-size="12">3회를 넘으면 남은 문제를</text>
+<text x="96" y="891" fill="#a09b8c" font-size="12">띄운 채 승인 화면으로</text>
+<text x="344" y="856" fill="#a09b8c" font-size="12" text-anchor="start">예</text>
+
+<!-- 사람 승인 -->
+<rect x="180" y="866" width="300" height="76" rx="8" fill="url(#gh)" stroke="#f0e6d2" stroke-width="2"/>
+<text x="330" y="892" fill="#010a13" font-size="16" font-weight="900">사람 승인 화면</text>
+<g font-size="12" font-weight="700">
+  <rect x="196" y="906" width="76" height="26" rx="13" fill="#010a13"/><text x="234" y="923" fill="#f0e6d2">승인</text>
+  <rect x="284" y="906" width="84" height="26" rx="13" fill="#010a13"/><text x="326" y="923" fill="#f0e6d2">다시 쓰기</text>
+  <rect x="378" y="906" width="94" height="26" rx="13" fill="#010a13"/><text x="425" y="923" fill="#f0e6d2">직접 고치기</text>
+</g>
+<path d="M480 896H640V512H484" stroke="#c8aa6e" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+
+<path d="M480 928H584V598H484" stroke="#c8aa6e" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+
+
+<text x="560" y="506" fill="#c8aa6e" font-size="12">다시 쓰기</text>
+<text x="532" y="592" fill="#c8aa6e" font-size="12">직접 고치기</text>
+
+<!-- G 빌드 -->
+<rect x="180" y="972" width="300" height="56" rx="6" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="996" fill="#f0e6d2" font-size="15" font-weight="700">G 카드 빌드</text>
+<text x="330" y="1016" fill="#a09b8c" font-size="12">HTML · PNG, 승인된 원고만 (지문 확인)</text>
+
+<!-- 저장본 -->
+<rect x="180" y="1058" width="300" height="56" rx="6" fill="#06262a" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="1082" fill="#f0e6d2" font-size="15" font-weight="700">저장본으로 남김</text>
+<text x="330" y="1102" fill="#0ac8b9" font-size="12">버전 + 원문 SHA-256 → examples/</text>
+<path d="M480 1086H690V174" stroke="#0ac8b9" stroke-width="2" fill="none" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#ac)"/>
+<text x="634" y="196" fill="#0ac8b9" font-size="12">다음부터 재사용</text>
+<text x="634" y="213" fill="#0ac8b9" font-size="12">원문이 바뀌면 새로</text>
+</g>
+</svg>
+<figcaption>테두리 색이 그 단계를 맡는 쪽입니다. 빨간 선은 멈추거나 되돌아가는 길, 점선은 사람이 고른 길입니다.</figcaption>
+</figure>
+
+<aside>
+<section>
+  <h2>누가 하나</h2>
+  <ul class="who">
+    <li><div class="sw c"></div><div><b>코드</b><span>수집, 판정 규칙, 수치 대조, 빌드. 같은 입력이면 늘 같은 결과</span></div></li>
+    <li><div class="sw m"></div><div><b>모델</b><span>이미지 읽기, 분류, 원고, 검토. 결과는 코드가 다시 확인</span></div></li>
+    <li><div class="sw h"></div><div><b>사람</b><span>원고 승인. 승인 없이는 카드가 만들어지지 않음</span></div></li>
+  </ul>
+</section>
+<section>
+  <h2>숫자로 보면</h2>
+  <div class="figs">
+    <div class="fig"><strong>5 / 5</strong><span>26.20~26.24 하네스 빌드 완료</span></div>
+    <div class="fig k"><strong>76 / 76</strong><span>공식 요약 이미지와 판정 일치</span></div>
+    <div class="fig"><strong>4~5분</strong><span>웹 앱, 승인 화면까지</span></div>
+    <div class="fig k"><strong>0회</strong><span>저장본이 있으면 모델 호출</span></div>
+  </div>
+  <p class="note">판정 일치는 요약 이미지가 있는 4개 패치 기준(실험 1). 끄면 60/76.</p>
+</section>
+<section>
+  <h2>바로 가기</h2>
+  <div class="links">
+    <a href="https://gkerala.github.io/6-main-quest-cardnews-agent/">웹 앱 열기</a>
+    <a href="https://github.com/Gkerala/6-main-quest-cardnews-agent">저장소</a>
+  </div>
+</section>
+</aside>
+</main>
+</div>
+</body>
+</html>

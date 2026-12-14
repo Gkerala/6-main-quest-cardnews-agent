@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1150" width="720" height="1150" role="img" aria-label="패치 노트 주소를 넣으면 저장본을 먼저 확인하고, 없으면 수집, 공식 판정, 분류와 판정, 원고, 수치 대조, 내용 검토를 거쳐 사람 승인 뒤에만 카드를 빌드하고 저장본으로 남기는 흐름">
+<defs>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8aa6e"/></marker>
+  <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0ac8b9"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e84057"/></marker>
+  <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e6d2"/><stop offset="1" stop-color="#c8aa6e"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2236"/><stop offset="1" stop-color="#0a1428"/></linearGradient>
+</defs>
+<rect width="720" height="1150" rx="10" fill="#0a1428"/>
+<rect x="1" y="1" width="718" height="1148" rx="10" fill="none" stroke="#463714" stroke-width="2"/>
+
+<g font-family="Noto Sans KR, Malgun Gothic, sans-serif" text-anchor="middle">
+
+<!-- 줄기 화살표 -->
+<g stroke="#c8aa6e" stroke-width="2" fill="none" marker-end="url(#ag)">
+  <path d="M330 68V92"/>
+  <path d="M330 186V224"/>
+  <path d="M330 282V310"/>
+  <path d="M330 368V396"/>
+  <path d="M330 454V482"/>
+  <path d="M330 540V568"/>
+  <path d="M330 626V654"/>
+  <path d="M330 712V742"/>
+  <path d="M330 836V864"/>
+  <path d="M330 942V970"/>
+  <path d="M330 1028V1056"/>
+</g>
+
+<!-- 시작 -->
+<rect x="180" y="20" width="300" height="48" rx="24" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="50" fill="#f0e6d2" font-size="16" font-weight="700">공식 패치 노트 주소 입력</text>
+
+<!-- 저장본 확인 -->
+<path d="M330 94L480 140L330 186L180 140Z" fill="#0a1428" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="136" fill="#f0e6d2" font-size="14" font-weight="700">원문 지문이</text>
+<text x="330" y="155" fill="#f0e6d2" font-size="14" font-weight="700">저장본과 같나?</text>
+<path d="M480 140H556" stroke="#0ac8b9" stroke-width="2" fill="none" marker-end="url(#ac)"/>
+<text x="518" y="132" fill="#0ac8b9" font-size="12">예</text>
+<text x="344" y="210" fill="#a09b8c" font-size="12" text-anchor="start">아니오</text>
+<rect x="558" y="110" width="152" height="60" rx="6" fill="#06262a" stroke="#0ac8b9" stroke-width="2"/>
+<text x="634" y="136" fill="#f0e6d2" font-size="14" font-weight="700">저장본 바로 표시</text>
+<text x="634" y="156" fill="#0ac8b9" font-size="12">모델 호출 0회 · 약 1초</text>
+
+<!-- A 수집 -->
+<rect x="180" y="226" width="300" height="56" rx="6" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="250" fill="#f0e6d2" font-size="15" font-weight="700">A 수집</text>
+<text x="330" y="270" fill="#a09b8c" font-size="12">본문 · 버전 · 요약 이미지 주소</text>
+<path d="M180 254H128" stroke="#e84057" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="14" y="230" width="112" height="48" rx="6" fill="#2a0d14" stroke="#e84057" stroke-width="2"/>
+<text x="70" y="252" fill="#f0e6d2" font-size="13" font-weight="700">즉시 중단</text>
+<text x="70" y="269" fill="#e84057" font-size="11">공식 주소 아님 등</text>
+
+<!-- 공식 판정 -->
+<rect x="180" y="312" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="336" fill="#f0e6d2" font-size="15" font-weight="700">공식 판정 읽기</text>
+<text x="330" y="356" fill="#a09b8c" font-size="12">요약 이미지 → Data Dragon 이름 대조</text>
+
+<!-- B·C 분류·판정 -->
+<rect x="180" y="398" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="422" fill="#f0e6d2" font-size="15" font-weight="700">B·C 분류 → 판정</text>
+<text x="330" y="442" fill="#a09b8c" font-size="12">모델이 고르고, 코드가 상향·하향을 정함</text>
+<path d="M480 414H512V438H486" stroke="#e84057" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="518" y="430" fill="#e84057" font-size="11" text-anchor="start">문제 → 다시</text>
+
+<!-- D 원고 -->
+<rect x="180" y="484" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="508" fill="#f0e6d2" font-size="15" font-weight="700">D 원고</text>
+<text x="330" y="528" fill="#a09b8c" font-size="12">카드별 제목 · 설명 · 원문 수치 줄</text>
+
+<!-- E 수치 대조 -->
+<rect x="180" y="570" width="300" height="56" rx="6" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="594" fill="#f0e6d2" font-size="15" font-weight="700">E 수치 대조</text>
+<text x="330" y="614" fill="#a09b8c" font-size="12">수치가 원문과 한 글자도 다르지 않은지</text>
+
+<!-- F 내용 검토 -->
+<rect x="180" y="656" width="300" height="56" rx="6" fill="url(#gb)" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="680" fill="#f0e6d2" font-size="15" font-weight="700">F 내용 검토</text>
+<text x="330" y="700" fill="#a09b8c" font-size="12">검토 에이전트: 과장 · 범위 밖 내용</text>
+
+<!-- 통과? -->
+<path d="M330 744L470 790L330 836L190 790Z" fill="#0a1428" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="795" fill="#f0e6d2" font-size="14" font-weight="700">대조 · 검토 통과?</text>
+<path d="M190 790H70V512H176" stroke="#e84057" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="128" y="730" fill="#e84057" font-size="13" font-weight="700">아니오</text>
+<text x="128" y="748" fill="#e84057" font-size="13" font-weight="700">되돌림 최대 3회</text>
+<text x="96" y="874" fill="#a09b8c" font-size="12">3회를 넘으면 남은 문제를</text>
+<text x="96" y="891" fill="#a09b8c" font-size="12">띄운 채 승인 화면으로</text>
+<text x="344" y="856" fill="#a09b8c" font-size="12" text-anchor="start">예</text>
+
+<!-- 사람 승인 -->
+<rect x="180" y="866" width="300" height="76" rx="8" fill="url(#gh)" stroke="#f0e6d2" stroke-width="2"/>
+<text x="330" y="892" fill="#010a13" font-size="16" font-weight="900">사람 승인 화면</text>
+<g font-size="12" font-weight="700">
+  <rect x="196" y="906" width="76" height="26" rx="13" fill="#010a13"/><text x="234" y="923" fill="#f0e6d2">승인</text>
+  <rect x="284" y="906" width="84" height="26" rx="13" fill="#010a13"/><text x="326" y="923" fill="#f0e6d2">다시 쓰기</text>
+  <rect x="378" y="906" width="94" height="26" rx="13" fill="#010a13"/><text x="425" y="923" fill="#f0e6d2">직접 고치기</text>
+</g>
+<path d="M480 896H640V512H484" stroke="#c8aa6e" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+
+<path d="M480 928H584V598H484" stroke="#c8aa6e" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+
+
+<text x="560" y="506" fill="#c8aa6e" font-size="12">다시 쓰기</text>
+<text x="532" y="592" fill="#c8aa6e" font-size="12">직접 고치기</text>
+
+<!-- G 빌드 -->
+<rect x="180" y="972" width="300" height="56" rx="6" fill="url(#gb)" stroke="#c8aa6e" stroke-width="2"/>
+<text x="330" y="996" fill="#f0e6d2" font-size="15" font-weight="700">G 카드 빌드</text>
+<text x="330" y="1016" fill="#a09b8c" font-size="12">HTML · PNG, 승인된 원고만 (지문 확인)</text>
+
+<!-- 저장본 -->
+<rect x="180" y="1058" width="300" height="56" rx="6" fill="#06262a" stroke="#0ac8b9" stroke-width="2"/>
+<text x="330" y="1082" fill="#f0e6d2" font-size="15" font-weight="700">저장본으로 남김</text>
+<text x="330" y="1102" fill="#0ac8b9" font-size="12">버전 + 원문 SHA-256 → examples/</text>
+<path d="M480 1086H690V174" stroke="#0ac8b9" stroke-width="2" fill="none" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#ac)"/>
+<text x="634" y="196" fill="#0ac8b9" font-size="12">다음부터 재사용</text>
+<text x="634" y="213" fill="#0ac8b9" font-size="12">원문이 바뀌면 새로</text>
+</g>
+</svg>

@@ -8,6 +8,11 @@
 - 실험 결과: [docs/experiments.md](docs/experiments.md) · 실패 사례: [docs/failures.md](docs/failures.md)
 - 결과 예시(26.24, 하네스): [examples/26.24](examples/26.24)
 
+## 한눈에 보는 흐름
+테두리 색이 그 단계를 맡는 쪽입니다(금색 = 코드, 청록 = 모델, 금색 채움 = 사람). 빨간 선은 멈추거나 되돌아가는 길, 점선은 사람이 고른 길입니다. 설명 칸까지 있는 페이지: [흐름도 열기](https://gkerala.github.io/6-main-quest-cardnews-agent/docs/flowchart.html)
+
+<p align="center"><img src="docs/flowchart.svg" alt="패치 노트 주소 → 저장본 확인 → 수집 → 공식 판정 → 분류·판정 → 원고 → 수치 대조 → 내용 검토 → 사람 승인 → 빌드 → 저장본 흐름도" width="620"></p>
+
 ## 구조: 같은 도구를 쓰는 두 겹
 
 | 겹 | 누가 계획하나 | 도구 | 사람 개입 |
