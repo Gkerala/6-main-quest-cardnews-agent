@@ -169,7 +169,9 @@ def main():
                         "lines": [{"label": c.get("label", ""), "line": c["line"]} for c in e.get("changes", [])]
                         if e.get("category") == "system" else []})
             continue
-        official = by_name.get(norm(e["name"]).replace(" ", ""))
+        # 요약 이미지는 본 패치 기준이다. '추가 패치'(핫픽스) 항목은 공식 판정을 붙이지 않고 개발자 설명·규칙표로 판정(사용자 2026-12-14, 26.21 바루스)
+        hotfix = norm(e.get("section", "")).startswith("추가 패치")
+        official = None if hotfix else by_name.get(norm(e["name"]).replace(" ", ""))
         verdict, basis, reason, lines = judge_entry(e, official)
         sub = None
         if official == SYSTEM_ZONE:  # 보조 방향은 공식 판정이 없을 때의 방식(개발자 설명 → 규칙표)으로 구한다
