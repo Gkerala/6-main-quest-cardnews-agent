@@ -86,7 +86,7 @@ async function loop() {
     S.contents.push(r.content);  // 모델 응답은 손대지 않고 그대로 이어 붙인다(사고 서명 유지)
     const parts = r.content.parts || [];
     const plan = parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("").trim();
-    if (plan) log("plan", `계획: ${plan.slice(0, 300)}`);
+    if (plan) log("plan", `계획(${r.model}): ${plan.slice(0, 300)}`);
     const calls = parts.filter((p) => p.functionCall).map((p) => p.functionCall);
     if (!calls.length) return stop(`모델이 도구를 부르지 않고 멈췄습니다(${r.finish}).`);
     const responses = [];

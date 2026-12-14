@@ -79,7 +79,10 @@ OFFICIAL_VERDICT = ("하향", "상향", "조정", "신규")  # 판정에 쓰는 
 
 def partial_adjust(verdict, lines):
     """큰 판정과 반대 방향(또는 한 줄 안에서 섞인) 변경 줄이 있으면 True."""
-    return verdict in OPPOSITE and any(l["direction"] in (OPPOSITE[verdict], "조정") for l in lines)
+    # 마나가 레벨 구간별로 엇갈리는 줄(초반↓ 후반↑)은 판정이 '상향'이면 상향으로 둔다(사용자 2026-12-14, 26.24 직스)
+    def counts(l):
+        return not (verdict == "상향" and l["direction"] == "조정" and l.get("stat") == "마나")
+    return verdict in OPPOSITE and any(l["direction"] in (OPPOSITE[verdict], "조정") and counts(l) for l in lines)
 
 
 def display(verdict, partial):

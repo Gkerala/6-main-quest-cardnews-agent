@@ -26,7 +26,9 @@ sys.path.insert(0, str(SCRIPTS))
 from fetch_patch import PatchFetchError, fetch_patch  # noqa: E402
 
 RUNS = Path(os.environ.get("RUNS_DIR", "/tmp/cardnews-runs"))
-MODEL = os.environ.get("GEMINI_MODEL", "models/gemini-flash-latest")
+# 무료 키는 모델마다 하루 20회(2026-12-14 429로 확인). 한 모델이 하루 한도에 닿으면 다음 모델로 넘어간다.
+MODELS = os.environ.get("GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite").split(",")
+exhausted = {"day": "", "models": set()}
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 ORIGINS = {o.strip() for o in os.environ.get(
     "ALLOWED_ORIGINS", "https://gkerala.github.io,http://localhost:8081,http://127.0.0.1:8081").split(",")}
@@ -102,19 +104,31 @@ def count(kind, limit):
 
 
 def gemini(body):
-    """503(요청 몰림)·429는 잠깐 기다렸다가 1회만 다시 시도(2026-12-14 503 겪음)."""
+    """하루 한도(429 PerDay)면 다음 모델로, 503·분당 429는 잠깐 기다렸다가 1회 다시 시도."""
     count("model_calls", MAX_MODEL_CALLS_PER_DAY)
-    req = urllib.request.Request(f"{GEMINI}/{MODEL}:generateContent", data=json.dumps(body).encode(),
-                                 headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"],
-                                          "Content-Type": "application/json"})
-    for attempt in (1, 2):
-        try:
-            with urllib.request.urlopen(req, timeout=180) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or attempt == 2:
-                raise ValueError(f"모델 호출 실패 HTTP {e.code}: {e.read().decode(errors='replace')[:200]}") from e
-            time.sleep(20 if e.code == 429 else 5)
+    today = date.today().isoformat()
+    if exhausted["day"] != today:
+        exhausted.update(day=today, models=set())
+    for model in [m for m in MODELS if m not in exhausted["models"]]:
+        req = urllib.request.Request(f"{GEMINI}/models/{model}:generateContent", data=json.dumps(body).encode(),
+                                     headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"],
+                                              "Content-Type": "application/json"})
+        for attempt in (1, 2):
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    resp = json.load(r)
+                    resp["_model"] = model
+                    return resp
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode(errors="replace")
+                if e.code == 429 and "PerDay" in detail:
+                    exhausted["models"].add(model)
+                    print(f"{model}: 오늘 무료 한도 소진 → 다음 모델", flush=True)
+                    break
+                if e.code not in (429, 503) or attempt == 2:
+                    raise ValueError(f"모델 호출 실패 HTTP {e.code}: {detail[:200]}") from e
+                time.sleep(20 if e.code == 429 else 5)
+    raise ValueError("오늘 모든 무료 모델 한도를 다 썼습니다. 내일 다시 시도해 주세요.")
 
 
 def text_of(resp):
@@ -279,9 +293,9 @@ def h_model(body):
     cand = resp.get("candidates", [{}])[0]
     tokens = resp.get("usageMetadata", {}).get("totalTokenCount")
     if run_id and RUN_ID_RE.match(run_id) and (RUNS / run_id).is_dir():
-        log(RUNS / run_id, "모델(계획·원고)", "agent:gemini", tokens or "-", int((time.time() - t) * 1000))
+        log(RUNS / run_id, "모델(계획·원고)", f"agent:{resp.get('_model', 'gemini')}", tokens or "-", int((time.time() - t) * 1000))
     return {"content": cand.get("content", {"role": "model", "parts": []}),
-            "finish": cand.get("finishReason"), "tokens": tokens}
+            "finish": cand.get("finishReason"), "tokens": tokens, "model": resp.get("_model")}
 
 
 def h_tool(body):
@@ -327,7 +341,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/healthz":
-            return self.send(200, {"ok": True, "model": MODEL, "usage": usage})
+            return self.send(200, {"ok": True, "models": MODELS, "exhausted": sorted(exhausted["models"]), "usage": usage})
         m = re.match(r"^/api/file/([^/]+)/(.+)$", self.path)
         if not m or not RUN_ID_RE.match(m.group(1)) or not SERVED.match(m.group(2)):
             return self.send(404, {"error": "없음"})
@@ -358,5 +372,5 @@ if __name__ == "__main__":
         sys.exit("GEMINI_API_KEY 환경 변수가 없습니다.")
     RUNS.mkdir(parents=True, exist_ok=True)
     port = int(os.environ.get("PORT", "8000"))
-    print(f"listening :{port} model={MODEL} origins={sorted(ORIGINS)}", flush=True)
+    print(f"listening :{port} models={MODELS} origins={sorted(ORIGINS)}", flush=True)
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
