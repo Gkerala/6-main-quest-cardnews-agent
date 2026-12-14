@@ -87,6 +87,7 @@ Riot 패치 노트는 CORS 헤더가 없어 브라우저에서 직접 읽을 수
 ![실행 로그](docs/captures/web_26.22_log.jpg)
 ![원고 승인](docs/captures/web_26.22_approval.jpg)
 ![저장본 사용(모델 호출 0회)](docs/captures/web_cache_26.23.jpg)
+![결과(배포 사이트, 26.22 승인 결과 13장)](docs/captures/web_26.22_result.jpg)
 
 ## 직접 돌려 보기
 ```bash
