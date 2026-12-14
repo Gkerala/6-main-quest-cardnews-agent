@@ -169,11 +169,36 @@ function renderCards(base, pngs, logUrl) {
     const img = document.createElement("img"); img.src = a.href; img.alt = f; img.loading = "lazy";
     a.append(img); return a;
   }));
+  $("pngs").scrollLeft = 0; carCur = 0; carUpdate();
   $("open-index").href = `${base}/index.html`;
   $("open-log").href = logUrl;
   $("result").hidden = false;
   $("result").scrollIntoView();
 }
+
+// 캐러셀: 결과 카드를 인스타그램처럼 좌우로 넘긴다(CSS 스크롤 스냅 + 버튼·방향키, 터치는 밀기).
+function carIndex() { const t = $("pngs"); return t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0; }
+function carUpdate() {
+  const imgs = $("pngs").querySelectorAll("img"), i = carIndex();
+  imgs.forEach((img, k) => img.classList.toggle("on", k === i));
+  $("car-n").textContent = imgs.length ? `${i + 1} / ${imgs.length}` : "";
+  document.querySelector(".car .prev").disabled = i <= 0;
+  document.querySelector(".car .next").disabled = i >= imgs.length - 1;
+}
+let carCur = 0, carTm;  // 빠르게 여러 번 눌러도 누른 만큼 넘어가게 목표 장을 따로 센다
+function carGo(d) {
+  const t = $("pngs"), n = t.querySelectorAll("img").length;
+  carCur = Math.max(0, Math.min(n - 1, carCur + d)); t.scrollTo({ left: carCur * t.clientWidth });
+}
+document.querySelector(".car .prev").onclick = () => carGo(-1);
+document.querySelector(".car .next").onclick = () => carGo(1);
+$("pngs").addEventListener("scroll", () => {
+  carUpdate(); clearTimeout(carTm); carTm = setTimeout(() => { carCur = carIndex(); }, 150);
+}, { passive: true });
+$("pngs").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); carGo(e.key === "ArrowLeft" ? -1 : 1); }
+});
+window.addEventListener("resize", carUpdate);
 
 // 저장본: 이미 승인·빌드한 패치는 원문 지문이 같으면 모델을 부르지 않고 그대로 보여 준다.
 // 원문이 바뀌었으면(핫픽스가 같은 페이지에 덧붙음) 새로 만든다.

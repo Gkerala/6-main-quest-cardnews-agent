@@ -36,7 +36,16 @@ label{font-weight:700}
 #approval,#result{border:2px solid #c89b3c;border-radius:10px;padding:16px;margin:20px 0}
 .hint{color:#a9b4c2}
 textarea{width:100%;height:420px;background:#101d36;color:#e8e2d4;border:1px solid #40506a;border-radius:6px;font-family:Consolas,monospace;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.grid img{width:100%;border-radius:6px;display:block}
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;outline:none}
+.track::-webkit-scrollbar{display:none}
+.track>a{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;justify-content:center}
+.track img{max-width:100%;max-height:78vh;border-radius:8px;display:block;transition:transform .35s,opacity .35s;transform:scale(.92);opacity:.5}
+.track img.on{transform:none;opacity:1}
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:48px;height:48px;padding:0;border-radius:50%;font-size:30px;line-height:1;opacity:.9}
+.nav:disabled{opacity:.25;cursor:default}
+.prev{left:6px}.next{right:6px}
+.count{text-align:center;color:#a9b4c2;margin:8px 0}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.track img{transition:none}}
 a{color:#c89b3c}
 footer{color:#6f7d92;font-size:12px}

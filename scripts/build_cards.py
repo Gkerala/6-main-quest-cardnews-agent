@@ -347,6 +347,42 @@ def source_card(meta, dd):
                 f'Riot Games, Inc.의 상표 또는 등록 상표입니다.</p>')
 
 
+CAROUSEL_CSS = (
+    "body{margin:0;height:100vh;background:#111;color:#a9b4c2;font-family:sans-serif;display:flex;flex-direction:column}"
+    ".track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;outline:none}"
+    ".track::-webkit-scrollbar{display:none}"
+    ".slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}"
+    f"iframe{{border:0;width:{W}px;height:{H}px;flex:none;transition:transform .35s,opacity .35s;opacity:.5}}"
+    "iframe.on{opacity:1}"
+    "nav{display:flex;gap:16px;align-items:center;justify-content:center;padding:10px}"
+    "button{width:48px;height:48px;border-radius:50%;border:0;background:#c89b3c;color:#0a1428;font-size:28px;cursor:pointer}"
+    "button:disabled{opacity:.25;cursor:default}"
+    "@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}iframe{transition:none}}")
+CAROUSEL_JS = (
+    "const t=document.querySelector('.track'),fs=[...t.querySelectorAll('iframe')],n=document.getElementById('n'),"
+    "pv=document.getElementById('pv'),nx=document.getElementById('nx');"
+    "const idx=()=>Math.round(t.scrollLeft/t.clientWidth);"
+    f"function fit(){{const s=Math.min(1,t.clientWidth/{W},t.clientHeight/{H});"
+    "fs.forEach(f=>{f.style.transform=`scale(${s})`;});upd()}"
+    "function upd(){const i=idx();fs.forEach((f,k)=>f.classList.toggle('on',k===i));n.textContent=`${i+1} / ${fs.length}`;"
+    "pv.disabled=i<=0;nx.disabled=i>=fs.length-1}"
+    "let cur=0,tm;const go=d=>{cur=Math.max(0,Math.min(fs.length-1,cur+d));t.scrollTo({left:cur*t.clientWidth})};"
+    "pv.onclick=()=>go(-1);nx.onclick=()=>go(1);t.addEventListener('scroll',()=>{upd();clearTimeout(tm);tm=setTimeout(()=>cur=idx(),150)},{passive:true});"
+    "addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}});"
+    "addEventListener('resize',fit);fit();t.focus()")
+
+
+def carousel_page(title, count):
+    """카드 묶음 보기: 인스타그램처럼 좌우로 넘기는 캐러셀(CSS 스크롤 스냅 + 버튼·방향키, 터치는 밀기)."""
+    slides = "".join(f'<div class="slide"><iframe src="card_{i:02d}.html" title="카드 {i}" loading="lazy"></iframe></div>'
+                     for i in range(1, count + 1))
+    return (f'<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{esc(title)}</title><style>{CAROUSEL_CSS}</style>'
+            f'<body><div class="track" tabindex="0" aria-label="카드뉴스, 좌우로 넘기기">{slides}</div>'
+            f'<nav><button id="pv" aria-label="이전 카드">‹</button><span id="n" aria-live="polite"></span>'
+            f'<button id="nx" aria-label="다음 카드">›</button></nav><script>{CAROUSEL_JS}</script></body></html>')
+
+
 def find_browser():
     for b in BROWSERS:
         if b and (Path(b).exists() or shutil.which(b)):
@@ -433,11 +469,7 @@ def main():
                     print(f"card_{i:02d}: 글자 {k}배로 줄여 맞춤")
         except (subprocess.SubprocessError, OSError) as e:
             errors.append(f"PNG: {e}")
-    frames = "".join(f'<iframe src="card_{i:02d}.html" width="{W}" height="{H}" style="border:0;display:block;'
-                     f'margin:0 auto 24px;transform-origin:top"></iframe>' for i in range(1, len(pages) + 1))
-    (out / "index.html").write_text(f'<!DOCTYPE html><html lang="ko"><meta charset="utf-8">'
-                                    f'<title>{esc(meta["title"])} 카드뉴스</title>'
-                                    f'<body style="background:#111;padding:24px">{frames}</body></html>', encoding="utf-8")
+    (out / "index.html").write_text(carousel_page(f"{meta['title']} 카드뉴스", len(pages)), encoding="utf-8")
     print(f"카드 {len(pages)}장 → {out}  (PNG: {'없음, 브라우저 못 찾음' if not browser else len(pages) - len(errors)})")
     for e in errors:
         print(f"PNG 실패: {e}")
